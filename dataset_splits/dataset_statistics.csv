@@ -1,0 +1,4 @@
+Dataset,Number of examples,Average instruction words,Average response words,Minimum response words,Maximum response words
+Training,800,47.96,91.85,16,239
+Validation,100,48.29,91.94,28,221
+Test,100,47.59,90.75,34,218
