@@ -4,12 +4,12 @@ Fine-tune `unsloth/Llama-3.2-3B-Instruct` with LoRA on cleaned RecipeNLG recipes
 
 The pipeline prepares complete recipe targets, filters rows without a title, ingredients, or directions, creates reproducible 80/10/10 train/validation/test splits, and evaluates the adapter on the held-out test split. The previous `unsloth/Llama-3.2-3B` adapter is a separate legacy experiment and is not compatible with the Instruct checkpoint.
 
-Run the notebooks in this order:
+Run `Data_preparation.ipynb` when you need to create or update the splits, then commit and push the generated CSVs in `dataset_splits/`.
 
-1. Run `Data_preparation.ipynb`, then commit and push the generated CSV splits in `dataset_splits/` before loading the data in Colab.
-2. Run `Model_loading.ipynb` to load those saved splits and the Instruct checkpoint.
-3. Run `lora_implementation.ipynb` to attach a fresh adapter; this notebook does not perform training.
-4. Run `LoRA_training.ipynb` once on a GPU. It uses a GitHub token to store checkpoints and publish the new adapter.
-5. Run `Recipe_LoRA_Evaluation.ipynb` after the new splits and adapter have been published.
+For training, run `LoRA_training.ipynb` by itself in a GPU runtime. It loads the Instruct model and published splits in that same runtime, attaches a fresh adapter, and uses a GitHub token to store checkpoints and publish the adapter. You do not need to run `Model_loading.ipynb` or `lora_implementation.ipynb` first; those notebooks are optional baseline/setup demonstrations with their own runtime state.
+
+Start training in a fresh GPU runtime. The training notebook places the model on the GPU explicitly and stops before training if any model weights were offloaded to disk.
+
+After the adapter and splits are published, run `Recipe_LoRA_Evaluation.ipynb` to compare the base model and adapter without retraining.
 
 The new training requires a fresh GPU run. Existing notebook outputs are cleared where they referred to the old model, datasets, or generations; no training was performed as part of these code changes.
