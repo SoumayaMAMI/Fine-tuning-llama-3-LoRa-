@@ -36,7 +36,14 @@ In Colab, select a GPU runtime, then clone or update the repository and install 
 
 Open the `https://....gradio.live` URL printed in the output, not the `127.0.0.1` URL. The share link is temporary and anyone who has it can access the running demo; stop the Colab cell when finished.
 
-The app loads `unsloth/Llama-3.2-3B-Instruct` and the adapter in `lora_adapters/recipe-lora-3b-instruct`. It runs the base model with the adapter disabled, then runs the same prompt with the adapter enabled. Model loading is deferred until the first comparison.
+The app loads `unsloth/Llama-3.2-3B-Instruct` and lets you choose between two prompt/adapter styles:
+
+- **Title + ingredients (v1):** uses the existing adapter at `lora_adapters/recipe-lora-3b-instruct` and requires an ingredient list.
+- **Title only (v2):** uses the separately trained adapter at `lora_adapters/recipe-lora-3b-instruct-v2-title-only`; it becomes available only after `LoRA_training_title_only.ipynb` has been run and the adapter published.
+
+The base and selected LoRA answers use the same formatted prompt. Model loading is deferred until the first comparison. After publishing v2, pull the updated repository and restart the app.
+
+The interface includes a clear/reset button, generation status, and a feedback section that saves the selected preference and optional comment to `gradio_feedback.csv` in the project root. Keep this file out of the demo's public adapter folder if it contains comments you do not want to publish.
 
 The Llama checkpoint may require accepting its Hugging Face terms. If Hugging Face asks you to authenticate, sign in with `hf auth login` or set an `HF_TOKEN` environment variable in your terminal before launching the app. Do not put access tokens in this folder or commit them.
 

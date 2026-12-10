@@ -1,0 +1,11 @@
+{
+  "r": 32,
+  "alpha": 32,
+  "trainable_params": 9175040,
+  "steps": 600,
+  "best_eval_loss": 0.7320978045463562,
+  "final_eval_loss": 0.7320978045463562,
+  "mean_train_loss": 0.8008298230171204,
+  "training_minutes": 14.7,
+  "peak_gpu_gb": 13.0
+}
