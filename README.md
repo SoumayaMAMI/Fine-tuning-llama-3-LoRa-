@@ -6,10 +6,10 @@ The pipeline prepares complete recipe targets, filters rows without a title, ing
 
 Run `Data_preparation.ipynb` when you need to create or update the splits, then commit and push the generated CSVs in `dataset_splits/`.
 
-For training, run `LoRA_training.ipynb` by itself in a GPU runtime. It loads the Instruct model and published splits in that same runtime, attaches a fresh adapter, and uses a GitHub token to store checkpoints and publish the adapter. You do not need to run `Model_loading.ipynb` or `lora_implementation.ipynb` first; those notebooks are optional baseline/setup demonstrations with their own runtime state.
+For LoRA training, run `LoRA_training.ipynb` by itself in a GPU runtime. It loads the Instruct model and published splits, attaches a fresh adapter, and uses a GitHub token to store checkpoints and publish the adapter. You do not need to run `Model_loading.ipynb` or `lora_implementation.ipynb` first; those notebooks are optional baseline/setup demonstrations with their own runtime state.
 
-Start training in a fresh GPU runtime. The training notebook places the model on the GPU explicitly and stops before training if any model weights were offloaded to disk.
+For QLoRA training, run `QLoRA_training.ipynb` in a GPU runtime. It uses 4-bit base weights, the same splits and training settings as LoRA, and saves its adapter and metrics locally without requiring a GitHub token. The checkpoints are local to the runtime.
 
-After the adapter and splits are published, run `Recipe_LoRA_Evaluation.ipynb` to compare the base model and adapter without retraining.
+After QLoRA training, run `QLoRA_Evaluation.ipynb` in the same runtime to compare QLoRA answers with the saved LoRA answers and BERTScore results on the same held-out prompts. This separate notebook leaves `Recipe_LoRA_Evaluation.ipynb` unchanged and does not rerun LoRA inference. Its final cell downloads the training log, run summary, and comparison CSV separately; no GitHub token or ZIP is required. Choose `evaluation_results/qlora/` as the download location if prompted, or move the downloaded files there afterward.
 
-The new training requires a fresh GPU run. Existing notebook outputs are cleared where they referred to the old model, datasets, or generations; no training was performed as part of these code changes.
+The training notebooks require a GPU runtime. No model training was performed as part of these code changes.

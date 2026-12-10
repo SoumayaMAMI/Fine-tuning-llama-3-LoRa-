@@ -1,0 +1,1265 @@
+instruction,reference_recipe,lora_answer,qlora_answer,lora_bertscore_f1,qlora_bertscore_f1
+"Create the recipe 'Toffee Brickle'. Use these ingredients:
+- unsalted soda crackers
+- 3/4 c. packed brown sugar
+- 2 sticks butter
+- 12 oz. bag chocolate chips","Toffee Brickle
+
+Ingredients:
+- unsalted soda crackers
+- 3/4 c. packed brown sugar
+- 2 sticks butter
+- 12 oz. bag chocolate chips
+
+Directions:
+1. Line bottom of lasagne
+2. size
+3. pan
+4. with soda crackers. Boil sugar and
+5. butter
+6. about
+7. 8 minutes.
+8. Pour over crackers. Bake at 350°
+9. for 15 minutes.
+10. Remove and sprinkle with chocolate chips. Spread melted chocolate chips with a knife.
+11. Cool and crack into pieces.
+12. Store in an airtight container.","Toffee Brickle
+
+Ingredients:
+- unsalted soda crackers
+- 3/4 c. packed brown sugar
+- 2 sticks butter
+- 12 oz. bag chocolate chips
+
+Directions:
+1. Line a 9 x 13-inch pan with foil.
+2. Arrange crackers in a single layer.
+3. Mix brown sugar and butter in a saucepan over low heat.
+4. Bring to a boil, then reduce heat and simmer for 5 minutes.
+5. Pour over crackers.
+6. Bake at 350° for 10 minutes.
+7. Melt chocolate chips in a microwave-safe bowl.
+8. Pour over crackers.
+9. Refrigerate until firm.
+10. Cut into bars.","Toffee Brickle
+
+Ingredients:
+- unsalted soda crackers
+- 3/4 c. packed brown sugar
+- 2 sticks butter
+- 12 oz. bag chocolate chips
+
+Directions:
+1. Preheat oven to 350°.
+2. Line a 9 x 13-inch baking pan with foil.
+3. Arrange crackers in a single layer.
+4. Bake 5 minutes.
+5. Remove from oven and sprinkle with brown sugar.
+6. Dot with butter.
+7. Bake 5 minutes more.
+8. Remove from oven and sprinkle with chocolate chips.
+9. Bake 5 minutes more.
+10. Remove from oven and let cool.
+11. Cut into bars.
+12. Makes 2 dozen.",0.9186716079711914,0.9184043407440186
+"Create the recipe 'Chocolate Fudge'. Use these ingredients:
+- 1/2 c. margarine
+- 1 tall can evaporated milk
+- 4 c. sugar
+- 32 marshmallows
+- 4 sq. baking chocolate
+- 9 oz. bar milk chocolate
+- 12 oz. pkg. semi-sweet chocolate
+- 1 Tbsp. vanilla
+- 2 c. chopped nuts","Chocolate Fudge
+
+Ingredients:
+- 1/2 c. margarine
+- 1 tall can evaporated milk
+- 4 c. sugar
+- 32 marshmallows
+- 4 sq. baking chocolate
+- 9 oz. bar milk chocolate
+- 12 oz. pkg. semi-sweet chocolate
+- 1 Tbsp. vanilla
+- 2 c. chopped nuts
+
+Directions:
+1. Combine margarine, milk and sugar in Dutch oven.
+2. Place over medium
+3. heat
+4. until
+5. sugar is dissolved.
+6. Heat slowly to boiling. Cover and boil 5 minutes. Turn off heat if electric stove.
+7. If gas
+8. stove,
+9. turn
+10. warmer
+11. as low as possible.
+12. Add marshmallows. Stir
+13. until
+14. dissolved.
+15. Add each of chocolate, one at a
+16. time. Stir
+17. until
+18. melted.
+19. Add
+20. vanilla and nuts. Pour into 15 x 10 x 1-inch pan.
+21. Cut when firm.
+22. Makes about 5 pounds.","Chocolate Fudge
+
+Ingredients:
+- 1/2 c. margarine
+- 1 tall can evaporated milk
+- 4 c. sugar
+- 32 marshmallows
+- 4 sq. baking chocolate
+- 9 oz. bar milk chocolate
+- 12 oz. pkg. semi-sweet chocolate
+- 1 Tbsp. vanilla
+- 2 c. chopped nuts
+
+Directions:
+1. Melt margarine and evaporated milk in a large saucepan over low heat.
+2. Add sugar, marshmallows, baking chocolate, milk chocolate and vanilla.
+3. Stir constantly until sugar dissolves.
+4. Remove from heat.
+5. Stir in nuts.
+6. Pour into a greased 13 x 9-inch pan.
+7. Let cool and set.
+8. Cut into squares.","Chocolate Fudge
+
+Ingredients:
+- 1/2 c. margarine
+- 1 tall can evaporated milk
+- 4 c. sugar
+- 32 marshmallows
+- 4 sq. baking chocolate
+- 9 oz. bar milk chocolate
+- 12 oz. pkg. semi-sweet chocolate
+- 1 Tbsp. vanilla
+- 2 c. chopped nuts
+
+Directions:
+1. Melt margarine and semi-sweet chocolate in a double boiler.
+2. Remove from heat and stir in evaporated milk, sugar, marshmallows, vanilla and nuts.
+3. Melt milk chocolate and baking chocolate in a double boiler.
+4. Stir into mixture and pour into a greased 9 x 13-inch pan.
+5. Cool and cut into squares.",0.9225651621818542,0.9150833487510681
+"Create the recipe 'Creole Green Beans'. Use these ingredients:
+- 1 green pepper, chopped
+- 1 onion, chopped
+- 2 Tbsp. bacon drippings
+- 1 Tbsp. flour
+- 1 tsp. salt
+- 1 tsp. sugar
+- dash of paprika
+- 1 (16 oz.) can tomatoes
+- 1 (16 oz.) can green peas","Creole Green Beans
+
+Ingredients:
+- 1 green pepper, chopped
+- 1 onion, chopped
+- 2 Tbsp. bacon drippings
+- 1 Tbsp. flour
+- 1 tsp. salt
+- 1 tsp. sugar
+- dash of paprika
+- 1 (16 oz.) can tomatoes
+- 1 (16 oz.) can green peas
+
+Directions:
+1. Saute green pepper and onion in hot bacon drippings until tender. Add flour, salt, sugar and paprika.
+2. Stir until blended. Add tomatoes and simmer for about 15 minutes.
+3. Stir in green peas; heat through and serve.","Creole Green Beans
+
+Ingredients:
+- 1 green pepper, chopped
+- 1 onion, chopped
+- 2 Tbsp. bacon drippings
+- 1 Tbsp. flour
+- 1 tsp. salt
+- 1 tsp. sugar
+- dash of paprika
+- 1 (16 oz.) can tomatoes
+- 1 (16 oz.) can green peas
+
+Directions:
+1. Cook green pepper and onion in bacon drippings until tender.
+2. Add flour, salt, sugar and paprika.
+3. Cook 1 minute.
+4. Add tomatoes and peas.
+5. Cook until thickened.","Creole Green Beans
+
+Ingredients:
+- 1 green pepper, chopped
+- 1 onion, chopped
+- 2 Tbsp. bacon drippings
+- 1 Tbsp. flour
+- 1 tsp. salt
+- 1 tsp. sugar
+- dash of paprika
+- 1 (16 oz.) can tomatoes
+- 1 (16 oz.) can green peas
+
+Directions:
+1. Cook green pepper and onion in bacon drippings until tender.
+2. Add flour, salt, sugar and paprika.
+3. Cook 1 minute.
+4. Add tomatoes and peas.
+5. Cook until thickened.
+6. Serve over rice.",0.9796225428581238,0.9787519574165344
+"Create the recipe 'Ground Beef Casserole'. Use these ingredients:
+- 3 lb. ground beef
+- 1 small onion
+- 1 clove garlic
+- 1 c. bell pepper
+- 1/2 c. celery
+- 1 small tomato paste
+- 1 small tomato sauce
+- 1 small can mushrooms (stems and pieces)
+- 1 small can creamed corn
+- 1 small jar sliced olives
+- 1 (8 oz.) pkg. egg noodles
+- 1 stick sharp cheese","Ground Beef Casserole
+
+Ingredients:
+- 3 lb. ground beef
+- 1 small onion
+- 1 clove garlic
+- 1 c. bell pepper
+- 1/2 c. celery
+- 1 small tomato paste
+- 1 small tomato sauce
+- 1 small can mushrooms (stems and pieces)
+- 1 small can creamed corn
+- 1 small jar sliced olives
+- 1 (8 oz.) pkg. egg noodles
+- 1 stick sharp cheese
+
+Directions:
+1. Brown beef.
+2. Cook pepper, celery and onion in a small amount of fat, then add to ground beef and cook about 20 minutes.
+3. Cook noodles according to package directions.
+4. Combine noodles with meat mixture.
+5. Layer meat and noodle mixture with grated cheese and bake about 30 minutes at 350°.","Ground Beef Casserole
+
+Ingredients:
+- 3 lb. ground beef
+- 1 small onion
+- 1 clove garlic
+- 1 c. bell pepper
+- 1/2 c. celery
+- 1 small tomato paste
+- 1 small tomato sauce
+- 1 small can mushrooms (stems and pieces)
+- 1 small can creamed corn
+- 1 small jar sliced olives
+- 1 (8 oz.) pkg. egg noodles
+- 1 stick sharp cheese
+
+Directions:
+1. Brown meat and drain.
+2. Add all other ingredients.
+3. Cook until noodles are done.
+4. Top with cheese and bake at 350° for 30 minutes.","Ground Beef Casserole
+
+Ingredients:
+- 3 lb. ground beef
+- 1 small onion
+- 1 clove garlic
+- 1 c. bell pepper
+- 1/2 c. celery
+- 1 small tomato paste
+- 1 small tomato sauce
+- 1 small can mushrooms (stems and pieces)
+- 1 small can creamed corn
+- 1 small jar sliced olives
+- 1 (8 oz.) pkg. egg noodles
+- 1 stick sharp cheese
+
+Directions:
+1. Brown meat and add all other ingredients.
+2. Cook until meat is done.
+3. Add noodles and cheese.
+4. Bake at 350° for 30 minutes.",0.969353437423706,0.9695407152175903
+"Create the recipe 'Grasshopper Pie'. Use these ingredients:
+- 22 Oreo cookies
+- 1/4 c. margarine
+- 1/4 c. creme de menthe
+- 1 (7 oz.) jar Marshmallow Fluff
+- 1 pt. whipped cream","Grasshopper Pie
+
+Ingredients:
+- 22 Oreo cookies
+- 1/4 c. margarine
+- 1/4 c. creme de menthe
+- 1 (7 oz.) jar Marshmallow Fluff
+- 1 pt. whipped cream
+
+Directions:
+1. Crush cookies and mix with margarine.
+2. Press into pie plate and bake at 350° for 10 minutes.
+3. Make sure it's cool before you fill.","Grasshopper Pie
+
+Ingredients:
+- 22 Oreo cookies
+- 1/4 c. margarine
+- 1/4 c. creme de menthe
+- 1 (7 oz.) jar Marshmallow Fluff
+- 1 pt. whipped cream
+
+Directions:
+1. Crush 22 Oreo cookies.
+2. Mix with margarine and creme de menthe.
+3. Press into bottom of 9-inch pie dish.
+4. Spread Marshmallow Fluff over crust.
+5. Top with whipped cream.
+6. Chill.","Grasshopper Pie
+
+Ingredients:
+- 22 Oreo cookies
+- 1/4 c. margarine
+- 1/4 c. creme de menthe
+- 1 (7 oz.) jar Marshmallow Fluff
+- 1 pt. whipped cream
+
+Directions:
+1. Crush 22 Oreo cookies.
+2. Melt margarine and mix with creme de menthe.
+3. Mix with crushed cookies.
+4. Press into bottom of 9-inch pie dish.
+5. Bake at 350° for 5 minutes.
+6. Cool.
+7. Spread Marshmallow Fluff over crust.
+8. Top with whipped cream.
+9. Chill.",0.9537180066108704,0.9574242830276489
+"Create the recipe 'Beef Tips With Rice'. Use these ingredients:
+- 1 lb. stew meat
+- 1 pkg. Lipton onion soup mix
+- 2 cans cream of mushroom soup","Beef Tips With Rice
+
+Ingredients:
+- 1 lb. stew meat
+- 1 pkg. Lipton onion soup mix
+- 2 cans cream of mushroom soup
+
+Directions:
+1. Mix ingredients in glass baking dish.
+2. Cover and bake until tender at 325°.
+3. Serve over cooked rice.","Beef Tips With Rice
+
+Ingredients:
+- 1 lb. stew meat
+- 1 pkg. Lipton onion soup mix
+- 2 cans cream of mushroom soup
+
+Directions:
+1. Brown meat in skillet.
+2. Add soup mix and 1 can cream of mushroom soup.
+3. Cook until meat is tender.
+4. Add remaining can of cream of mushroom soup.
+5. Cook until bubbly.
+6. Serve over rice.","Beef Tips With Rice
+
+Ingredients:
+- 1 lb. stew meat
+- 1 pkg. Lipton onion soup mix
+- 2 cans cream of mushroom soup
+
+Directions:
+1. Brown meat in skillet.
+2. Add onion soup mix and 1 can cream of mushroom soup.
+3. Cook until meat is tender.
+4. Add remaining soup and 1 1/2 cups water.
+5. Bring to a boil.
+6. Reduce heat and simmer 10 minutes.
+7. Serve over rice.",0.9550988078117372,0.9457240104675293
+"Create the recipe 'Sausage Casserole(Microwave)'. Use these ingredients:
+- 1 lb. pork sausage
+- 3/4 c. diced onion
+- 3/4 c. diced green pepper
+- 1 (1 lb. 13 oz.) can whole tomatoes
+- 1 Tbsp. sugar
+- 1 Tbsp. chili powder
+- 1 tsp. salt
+- 8 oz. macaroni, cooked
+- 1 c. dairy sour cream","Sausage Casserole(Microwave)
+
+Ingredients:
+- 1 lb. pork sausage
+- 3/4 c. diced onion
+- 3/4 c. diced green pepper
+- 1 (1 lb. 13 oz.) can whole tomatoes
+- 1 Tbsp. sugar
+- 1 Tbsp. chili powder
+- 1 tsp. salt
+- 8 oz. macaroni, cooked
+- 1 c. dairy sour cream
+
+Directions:
+1. In a 10-inch microwave cooker, cook sausage, onion and green pepper for 6 minutes, stirring once.
+2. Drain off fat.
+3. Stir tomatoes, sugar, chili powder, salt and cooked macaroni into sausage mixture.
+4. Cook 6 minutes.
+5. Stir in sour cream.
+6. Heat 1 to 2 minutes.","Sausage Casserole(Microwave)
+
+Ingredients:
+- 1 lb. pork sausage
+- 3/4 c. diced onion
+- 3/4 c. diced green pepper
+- 1 (1 lb. 13 oz.) can whole tomatoes
+- 1 Tbsp. sugar
+- 1 Tbsp. chili powder
+- 1 tsp. salt
+- 8 oz. macaroni, cooked
+- 1 c. dairy sour cream
+
+Directions:
+1. Cook sausage in microwave for 3 minutes.
+2. Add onion and pepper and cook for 1 minute.
+3. Add tomatoes, sugar, chili powder and salt.
+4. Cook for 1 minute.
+5. Stir in sour cream.
+6. Add macaroni.
+7. Cook for 1 minute.
+8. Serve hot.","Sausage Casserole(Microwave)
+
+Ingredients:
+- 1 lb. pork sausage
+- 3/4 c. diced onion
+- 3/4 c. diced green pepper
+- 1 (1 lb. 13 oz.) can whole tomatoes
+- 1 Tbsp. sugar
+- 1 Tbsp. chili powder
+- 1 tsp. salt
+- 8 oz. macaroni, cooked
+- 1 c. dairy sour cream
+
+Directions:
+1. Cook sausage in microwave until browned.
+2. Drain.
+3. Add onion, pepper, tomatoes, sugar, chili powder and salt.
+4. Cook 5 minutes.
+5. Stir.
+6. Add macaroni and sour cream.
+7. Cook 5 minutes.
+8. Stir.
+9. Serve hot.",0.9726192951202391,0.9702732563018799
+"Create the recipe 'Chippewa Soup'. Use these ingredients:
+- 1 qt. carrots, diced
+- 2 qt. onions, chopped
+- 1 qt. celery, diced
+- 1 lb. green split peas
+- 2 qt. tomato puree
+- 6 cloves garlic
+- 1 gal. of water
+- 10 oz. smoked ham
+- 2 potatoes, diced
+- 1 oz. marjoram
+- 1 oz. basil
+- 1 oz. oregano
+- 1 oz. thyme
+- 4 bay leaves
+- 4 oz. curry powder (we use Javin Brand)
+- Salt and pepper","Chippewa Soup
+
+Ingredients:
+- 1 qt. carrots, diced
+- 2 qt. onions, chopped
+- 1 qt. celery, diced
+- 1 lb. green split peas
+- 2 qt. tomato puree
+- 6 cloves garlic
+- 1 gal. of water
+- 10 oz. smoked ham
+- 2 potatoes, diced
+- 1 oz. marjoram
+- 1 oz. basil
+- 1 oz. oregano
+- 1 oz. thyme
+- 4 bay leaves
+- 4 oz. curry powder (we use Javin Brand)
+- Salt and pepper
+
+Directions:
+1. Soak the split peas overnight.
+2. In a large pot (preferably 3-4 gallons) heat a small amount of oil until very hot.
+3. Add the carrots, onions and celery and sweat the vegetables.
+4. Add the garlic and sweat a few more minutes.
+5. Add the curry powder to the vegetables and stir until curry is thoroughly mixed with the vegetables.
+6. Add all remaining ingredients to the pot.
+7. Bring this to a boil, reduce heat and simmer for approximately three hours. Adjust the seasoning with salt and pepper.
+8. Remove the bay leaves and puree the soup through a food mill or in an electric blender. Chill thoroughly.
+9. This is the base for Chippewa Soup.
+10. It should be slightly salty because it is the base and needs to be creamed before use.","Chippewa Soup
+
+Ingredients:
+- 1 qt. carrots, diced
+- 2 qt. onions, chopped
+- 1 qt. celery, diced
+- 1 lb. green split peas
+- 2 qt. tomato puree
+- 6 cloves garlic
+- 1 gal. of water
+- 10 oz. smoked ham
+- 2 potatoes, diced
+- 1 oz. marjoram
+- 1 oz. basil
+- 1 oz. oregano
+- 1 oz. thyme
+- 4 bay leaves
+- 4 oz. curry powder (we use Javin Brand)
+- Salt and pepper
+
+Directions:
+1. Saute carrots, onions and celery in butter until tender.
+2. Add garlic, ham, potatoes, water, spices, tomato puree and peas.
+3. Bring to a boil.
+4. Reduce heat and simmer for 1 hour.
+5. Add curry powder.
+6. Simmer for 1 hour.
+7. Serve with cornbread.","Chippewa Soup
+
+Ingredients:
+- 1 qt. carrots, diced
+- 2 qt. onions, chopped
+- 1 qt. celery, diced
+- 1 lb. green split peas
+- 2 qt. tomato puree
+- 6 cloves garlic
+- 1 gal. of water
+- 10 oz. smoked ham
+- 2 potatoes, diced
+- 1 oz. marjoram
+- 1 oz. basil
+- 1 oz. oregano
+- 1 oz. thyme
+- 4 bay leaves
+- 4 oz. curry powder (we use Javin Brand)
+- Salt and pepper
+
+Directions:
+1. Saute onions, carrots and celery in butter until tender.
+2. Add garlic and cook 1 minute.
+3. Add water, ham, potatoes, herbs and spices.
+4. Bring to a boil.
+5. Reduce heat and simmer until peas are tender.
+6. Add tomato puree and curry powder.
+7. Simmer 1 hour.
+8. Serve with cornbread.",0.9429436326026917,0.9447876811027527
+"Create the recipe 'Cranberry Salad'. Use these ingredients:
+- 3 oranges
+- 2 apples
+- 1 lb. cranberries
+- No. 2 can crushed pineapple
+- 2 small pkg. Jell-O *
+- 1 1/2 c. sugar
+- 2 c. water
+- 1 c. chopped nuts","Cranberry Salad
+
+Ingredients:
+- 3 oranges
+- 2 apples
+- 1 lb. cranberries
+- No. 2 can crushed pineapple
+- 2 small pkg. Jell-O *
+- 1 1/2 c. sugar
+- 2 c. water
+- 1 c. chopped nuts
+
+Directions:
+1. Put oranges, apples and cranberries through food chopper. Drain pineapple and add. Dissolve Jell-O, sugar in water (heat to dissolve thoroughly).
+2. Mix into mixture well and add chopped nuts. Let set in refrigerator about 24 hours before serving.","Cranberry Salad
+
+Ingredients:
+- 3 oranges
+- 2 apples
+- 1 lb. cranberries
+- No. 2 can crushed pineapple
+- 2 small pkg. Jell-O *
+- 1 1/2 c. sugar
+- 2 c. water
+- 1 c. chopped nuts
+
+Directions:
+1. Peel and chop oranges and apples.
+2. Drain pineapple.
+3. Mix Jell-O with water and sugar.
+4. Add to fruit and nuts.
+5. Chill until set.","Cranberry Salad
+
+Ingredients:
+- 3 oranges
+- 2 apples
+- 1 lb. cranberries
+- No. 2 can crushed pineapple
+- 2 small pkg. Jell-O *
+- 1 1/2 c. sugar
+- 2 c. water
+- 1 c. chopped nuts
+
+Directions:
+1. Peel and chop fruit.
+2. Mix with cranberries and pineapple.
+3. Dissolve sugar and Jell-O in water.
+4. Pour over fruit and chill until set.
+5. Sprinkle with nuts.",0.9633403420448304,0.9608309864997864
+"Create the recipe 'Fast Real Good Fudge'. Use these ingredients:
+- 4 lb. confectioners sugar
+- 1 c. cocoa
+- 1 c. chopped nuts
+- 1 lb. margarine (not whipped)
+- 1 lb. Velveeta
+- 1 Tbsp. vanilla","Fast Real Good Fudge
+
+Ingredients:
+- 4 lb. confectioners sugar
+- 1 c. cocoa
+- 1 c. chopped nuts
+- 1 lb. margarine (not whipped)
+- 1 lb. Velveeta
+- 1 Tbsp. vanilla
+
+Directions:
+1. In large bowl, put confectioners sugar, cocoa and chopped nuts.
+2. In saucepan, put margarine and Velveeta.
+3. Melt and add vanilla.
+4. Pour hot mixture over sugar mixture.
+5. Mix quickly and pour into buttered cookie sheet.
+6. Cool and cut into squares.","Fast Real Good Fudge
+
+Ingredients:
+- 4 lb. confectioners sugar
+- 1 c. cocoa
+- 1 c. chopped nuts
+- 1 lb. margarine (not whipped)
+- 1 lb. Velveeta
+- 1 Tbsp. vanilla
+
+Directions:
+1. Mix all ingredients together.
+2. Pour into a greased 13 x 9-inch pan.
+3. Bake at 350° for 20 minutes.
+4. Let cool and cut into squares.","Fast Real Good Fudge
+
+Ingredients:
+- 4 lb. confectioners sugar
+- 1 c. cocoa
+- 1 c. chopped nuts
+- 1 lb. margarine (not whipped)
+- 1 lb. Velveeta
+- 1 Tbsp. vanilla
+
+Directions:
+1. Mix all ingredients together.
+2. Pour into a greased 9 x 13-inch pan.
+3. Bake at 350° for 1 hour.
+4. Let cool and cut into squares.",0.9457460045814514,0.9463340640068054
+"Create the recipe 'Fried Apple Pies'. Use these ingredients:
+- 4 cups of peeled and slice apples
+- 4 cups of water
+- 1/2 cup of sugar
+- 4 teaspoons of cinnamon
+- 6 cups of flour
+- 1 teaspoon of salt
+- 1 tablespoon of baking powder
+- 1 1/2 cups of vegetable shortening
+- 1 cup of milk
+- 2 cups of vegetable oil","Fried Apple Pies
+
+Ingredients:
+- 4 cups of peeled and slice apples
+- 4 cups of water
+- 1/2 cup of sugar
+- 4 teaspoons of cinnamon
+- 6 cups of flour
+- 1 teaspoon of salt
+- 1 tablespoon of baking powder
+- 1 1/2 cups of vegetable shortening
+- 1 cup of milk
+- 2 cups of vegetable oil
+
+Directions:
+1. In a saucepan, combine apples and water. Simmer until tender, then cool. Mash apples, stir in sugar and cinnamon. Chill; combine flour, salt and baking powder. Cut in shortening until well blended. Add milk, a little at a time to form dough. Chill for 1 hour. Roll dough out to 1/4 inch thick. Cut into 4 inch rounds. Place about 2 tablespoons of the apple filling in the center of each circle. Moisten the edges with water then fold the pastry in half, pressing the edges together. Heat oil to 370° and fry the pies until brown.","Fried Apple Pies
+
+Ingredients:
+- 4 cups of peeled and slice apples
+- 4 cups of water
+- 1/2 cup of sugar
+- 4 teaspoons of cinnamon
+- 6 cups of flour
+- 1 teaspoon of salt
+- 1 tablespoon of baking powder
+- 1 1/2 cups of vegetable shortening
+- 1 cup of milk
+- 2 cups of vegetable oil
+
+Directions:
+1. Boil apples in water for 10 minutes.
+2. Drain and add sugar and cinnamon.
+3. Mix together flour, salt and baking powder.
+4. Add shortening and milk.
+5. Roll out dough and cut into 1-inch squares.
+6. Dip each square into oil and fry until golden brown.
+7. Place apple mixture in center of each square.
+8. Fold in half and press edges together to seal.
+9. Fry until golden brown.
+10. Drain on paper towels.
+11. Serve warm.","Fried Apple Pies
+
+Ingredients:
+- 4 cups of peeled and slice apples
+- 4 cups of water
+- 1/2 cup of sugar
+- 4 teaspoons of cinnamon
+- 6 cups of flour
+- 1 teaspoon of salt
+- 1 tablespoon of baking powder
+- 1 1/2 cups of vegetable shortening
+- 1 cup of milk
+- 2 cups of vegetable oil
+
+Directions:
+1. Mix together apples, water, sugar and cinnamon.
+2. Mix together flour, salt and baking powder.
+3. Cut shortening into flour mixture.
+4. Add milk and mix until dough forms.
+5. Roll out dough and cut into 1-inch squares.
+6. Dip each square into oil and fry until golden brown.
+7. Place apple mixture in center of each square and fold in half.
+8. Fry until golden brown.
+9. Drain on paper towels.
+10. Serve warm.",0.9426073431968688,0.9419023394584656
+"Create the recipe 'Cornbread Dressing'. Use these ingredients:
+- 1 pan of your favorite cornbread
+- 6 slices of white bread
+- 1/2 lb. ground meat
+- 1 stick butter
+- 1 large onion, chopped
+- 6 cloves (small) garlic, minced
+- 1 small bell pepper, chopped
+- 1 tsp. thyme
+- 1 tsp. celery salt
+- 2 eggs, slightly beaten
+- salt and pepper to taste","Cornbread Dressing
+
+Ingredients:
+- 1 pan of your favorite cornbread
+- 6 slices of white bread
+- 1/2 lb. ground meat
+- 1 stick butter
+- 1 large onion, chopped
+- 6 cloves (small) garlic, minced
+- 1 small bell pepper, chopped
+- 1 tsp. thyme
+- 1 tsp. celery salt
+- 2 eggs, slightly beaten
+- salt and pepper to taste
+
+Directions:
+1. Break both kinds of bread in small pieces.
+2. If chicken stock is available, use enough to moisten breads (if not use water).
+3. Heat butter in skillet and add meat, onions, bell pepper, pepper and garlic.
+4. Cook until meat is done.
+5. Add seasonings.
+6. Mix lightly, add bread to mixture.
+7. Toss lightly with fork and add eggs; toss again.
+8. Put in a greased baking dish and bake 30 minutes at 350 degrees.","Cornbread Dressing
+
+Ingredients:
+- 1 pan of your favorite cornbread
+- 6 slices of white bread
+- 1/2 lb. ground meat
+- 1 stick butter
+- 1 large onion, chopped
+- 6 cloves (small) garlic, minced
+- 1 small bell pepper, chopped
+- 1 tsp. thyme
+- 1 tsp. celery salt
+- 2 eggs, slightly beaten
+- salt and pepper to taste
+
+Directions:
+1. Cut cornbread into small pieces.
+2. Cut bread into small pieces.
+3. Put meat in a pan and cook until brown.
+4. Add onion, garlic, bell pepper and thyme.
+5. Cook until onion is soft.
+6. Add bread and cornbread.
+7. Add butter, salt and pepper.
+8. Mix well.
+9. Add eggs.
+10. Mix well.
+11. Pour into a greased 9 x 13-inch pan.
+12. Bake at 350° for 45 minutes.","Cornbread Dressing
+
+Ingredients:
+- 1 pan of your favorite cornbread
+- 6 slices of white bread
+- 1/2 lb. ground meat
+- 1 stick butter
+- 1 large onion, chopped
+- 6 cloves (small) garlic, minced
+- 1 small bell pepper, chopped
+- 1 tsp. thyme
+- 1 tsp. celery salt
+- 2 eggs, slightly beaten
+- salt and pepper to taste
+
+Directions:
+1. Cut cornbread into small pieces.
+2. Cut bread into small pieces.
+3. Cook meat, onion, garlic and bell pepper until meat is browned.
+4. Add cornbread, bread, eggs, thyme and celery salt.
+5. Mix well.
+6. Add butter and salt and pepper to taste.
+7. Bake in a 9 x 13-inch pan at 350° for 45 minutes.",0.9561673998832704,0.9539394378662109
+"Create the recipe 'Oven Swiss Steak'. Use these ingredients:
+- 1 1/2 lb. round (or sirloin) steak, cut in pieces
+- 16 oz. can Italian seasoned tomatoes
+- 1 envelope Lipton onion soup mix (dry)
+- salt and pepper to taste
+- 1/4 c. water
+- large size oven cooking bag","Oven Swiss Steak
+
+Ingredients:
+- 1 1/2 lb. round (or sirloin) steak, cut in pieces
+- 16 oz. can Italian seasoned tomatoes
+- 1 envelope Lipton onion soup mix (dry)
+- salt and pepper to taste
+- 1/4 c. water
+- large size oven cooking bag
+
+Directions:
+1. Shake 1 tablespoon flour in the oven cooking bag.
+2. Add all ingredients to bag and squeeze to mix.
+3. Tie bag and place in a 9 x 13-inch pan.
+4. Slit bag with 6 (1/2"") cuts to vent.
+5. Bake at 325° for approximately 2 hours.
+6. Slit open and put back in pan to serve.","Oven Swiss Steak
+
+Ingredients:
+- 1 1/2 lb. round (or sirloin) steak, cut in pieces
+- 16 oz. can Italian seasoned tomatoes
+- 1 envelope Lipton onion soup mix (dry)
+- salt and pepper to taste
+- 1/4 c. water
+- large size oven cooking bag
+
+Directions:
+1. Place steak in oven bag.
+2. Add tomatoes, onion soup mix, salt and pepper.
+3. Add water.
+4. Seal bag.
+5. Bake at 350° for 1 hour.
+6. Serve with rice and green beans.","Oven Swiss Steak
+
+Ingredients:
+- 1 1/2 lb. round (or sirloin) steak, cut in pieces
+- 16 oz. can Italian seasoned tomatoes
+- 1 envelope Lipton onion soup mix (dry)
+- salt and pepper to taste
+- 1/4 c. water
+- large size oven cooking bag
+
+Directions:
+1. Place steak in bag.
+2. Pour tomatoes and soup mix over steak.
+3. Add water.
+4. Close bag and shake.
+5. Bake at 350° for 1 hour.
+6. Serve with rice and green beans.",0.9543819427490234,0.9556630849838257
+"Create the recipe 'No Fat Rice And Vegetable Dish'. Use these ingredients:
+- 1 c. rice, cooked
+- 1/2 c. summer squash, sliced
+- 1/2 c. zucchini, sliced
+- 1/4 c. onions, chopped
+- 1/2 c. mushrooms, sliced
+- 1/2 c. fresh tomato, chopped
+- 1 tsp. garlic, chopped
+- 1/2 tsp. basil
+- lemon pepper and salt to taste","No Fat Rice And Vegetable Dish
+
+Ingredients:
+- 1 c. rice, cooked
+- 1/2 c. summer squash, sliced
+- 1/2 c. zucchini, sliced
+- 1/4 c. onions, chopped
+- 1/2 c. mushrooms, sliced
+- 1/2 c. fresh tomato, chopped
+- 1 tsp. garlic, chopped
+- 1/2 tsp. basil
+- lemon pepper and salt to taste
+
+Directions:
+1. Spray skillet with vegetable spray and saute squash and onion until tender. Add mushrooms, tomatoes and seasonings. Cook 5 minutes. Mix with cooked rice.","No Fat Rice And Vegetable Dish
+
+Ingredients:
+- 1 c. rice, cooked
+- 1/2 c. summer squash, sliced
+- 1/2 c. zucchini, sliced
+- 1/4 c. onions, chopped
+- 1/2 c. mushrooms, sliced
+- 1/2 c. fresh tomato, chopped
+- 1 tsp. garlic, chopped
+- 1/2 tsp. basil
+- lemon pepper and salt to taste
+
+Directions:
+1. Mix all ingredients together.
+2. Sprinkle with lemon pepper and salt.
+3. Bake at 350° for 20 minutes.","No Fat Rice And Vegetable Dish
+
+Ingredients:
+- 1 c. rice, cooked
+- 1/2 c. summer squash, sliced
+- 1/2 c. zucchini, sliced
+- 1/4 c. onions, chopped
+- 1/2 c. mushrooms, sliced
+- 1/2 c. fresh tomato, chopped
+- 1 tsp. garlic, chopped
+- 1/2 tsp. basil
+- lemon pepper and salt to taste
+
+Directions:
+1. Mix all ingredients together.
+2. Cook on low for 10 minutes.
+3. Serve hot.",0.9676283597946168,0.9720744490623474
+"Create the recipe 'Old-Time Bread Pudding'. Use these ingredients:
+- 4 slices buttered toast
+- 1/3 c. seedless raisins
+- 2 eggs, slightly beaten
+- 1/4 c. sugar
+- 1/8 tsp. salt
+- 1 c. Pet milk
+- 1 c. boiling water
+- 1 tsp. vanilla
+- 4 tsp. sugar
+- 1/4 tsp. cinnamon","Old-Time Bread Pudding
+
+Ingredients:
+- 4 slices buttered toast
+- 1/3 c. seedless raisins
+- 2 eggs, slightly beaten
+- 1/4 c. sugar
+- 1/8 tsp. salt
+- 1 c. Pet milk
+- 1 c. boiling water
+- 1 tsp. vanilla
+- 4 tsp. sugar
+- 1/4 tsp. cinnamon
+
+Directions:
+1. Grease 1 1/2-quart baking dish.
+2. Place toast, cut into quarters, in dish.
+3. Sprinkle raisins over top.
+4. Combine eggs, sugar, salt, milk, water and vanilla.
+5. Pour over toast.
+6. Let stand 10 minutes.
+7. Sprinkle with sugar and cinnamon.
+8. Bake at 350° for 30 minutes or until knife inserted in center comes out clean. Makes 4 servings.","Old-Time Bread Pudding
+
+Ingredients:
+- 4 slices buttered toast
+- 1/3 c. seedless raisins
+- 2 eggs, slightly beaten
+- 1/4 c. sugar
+- 1/8 tsp. salt
+- 1 c. Pet milk
+- 1 c. boiling water
+- 1 tsp. vanilla
+- 4 tsp. sugar
+- 1/4 tsp. cinnamon
+
+Directions:
+1. Tear toast into small pieces.
+2. Mix all ingredients together.
+3. Pour into a greased 1 1/2-quart casserole.
+4. Bake at 350° for 45 minutes.","Old-Time Bread Pudding
+
+Ingredients:
+- 4 slices buttered toast
+- 1/3 c. seedless raisins
+- 2 eggs, slightly beaten
+- 1/4 c. sugar
+- 1/8 tsp. salt
+- 1 c. Pet milk
+- 1 c. boiling water
+- 1 tsp. vanilla
+- 4 tsp. sugar
+- 1/4 tsp. cinnamon
+
+Directions:
+1. Cut toast into small pieces.
+2. Mix all ingredients together.
+3. Pour into greased 1-quart casserole.
+4. Bake at 350° for 35 minutes.",0.9566205739974976,0.9555279016494751
+"Create the recipe 'Pineapple Cranberry Pie'. Use these ingredients:
+- 3 c. cranberries
+- 1 1/2 c. crushed pineapple
+- 1 1/4 c. sugar
+- 1 Tbsp. flour
+- 3/4 tsp. cinnamon
+- 1/2 tsp. nutmeg
+- 1/4 tsp. salt","Pineapple Cranberry Pie
+
+Ingredients:
+- 3 c. cranberries
+- 1 1/2 c. crushed pineapple
+- 1 1/4 c. sugar
+- 1 Tbsp. flour
+- 3/4 tsp. cinnamon
+- 1/2 tsp. nutmeg
+- 1/4 tsp. salt
+
+Directions:
+1. Cook fruit until cranberries burst.
+2. Cranberries on bottom. Blend dry ingredients and stir into fruit.
+3. Cook until thickened. Cool slightly and pour into 9-inch uncooked pie shell and bake at 350°
+4. for 30 minutes.","Pineapple Cranberry Pie
+
+Ingredients:
+- 3 c. cranberries
+- 1 1/2 c. crushed pineapple
+- 1 1/4 c. sugar
+- 1 Tbsp. flour
+- 3/4 tsp. cinnamon
+- 1/2 tsp. nutmeg
+- 1/4 tsp. salt
+
+Directions:
+1. Mix all ingredients together.
+2. Pour into pie shell.
+3. Bake at 350° for 45 minutes.","Pineapple Cranberry Pie
+
+Ingredients:
+- 3 c. cranberries
+- 1 1/2 c. crushed pineapple
+- 1 1/4 c. sugar
+- 1 Tbsp. flour
+- 3/4 tsp. cinnamon
+- 1/2 tsp. nutmeg
+- 1/4 tsp. salt
+
+Directions:
+1. Mix all ingredients together.
+2. Pour into pie shell.
+3. Bake at 350° for 45 minutes.",0.965136468410492,0.9651364684104919
+"Create the recipe 'Speedy White Clam Sauce'. Use these ingredients:
+- 1 can minced clams
+- 2 cloves garlic, minced
+- 1/2 c. olive oil
+- 1 Tbsp. minced parsley
+- salt and pepper","Speedy White Clam Sauce
+
+Ingredients:
+- 1 can minced clams
+- 2 cloves garlic, minced
+- 1/2 c. olive oil
+- 1 Tbsp. minced parsley
+- salt and pepper
+
+Directions:
+1. Drain clams.
+2. Heat olive oil in skillet.
+3. Add garlic; brown lightly.
+4. Add parsley and seasoning.
+5. Heat 2 minutes.
+6. Serve over cooked spaghetti.","Speedy White Clam Sauce
+
+Ingredients:
+- 1 can minced clams
+- 2 cloves garlic, minced
+- 1/2 c. olive oil
+- 1 Tbsp. minced parsley
+- salt and pepper
+
+Directions:
+1. Mix all ingredients together.
+2. Serve over pasta.","Speedy White Clam Sauce
+
+Ingredients:
+- 1 can minced clams
+- 2 cloves garlic, minced
+- 1/2 c. olive oil
+- 1 Tbsp. minced parsley
+- salt and pepper
+
+Directions:
+1. Mix all ingredients together.
+2. Serve over pasta.",0.9642888307571412,0.9642888307571411
+"Create the recipe 'Chicken Maranda'. Use these ingredients:
+- 1 large chicken, cooked, skinned and deboned
+- 1 can cream of chicken soup
+- 1 can cream of celery soup
+- 1 small can Pet milk (same amount of regular milk may be used)
+- 1 Tbsp. sage
+- 1 pkg. cornbread mix
+- 1 c. chicken broth","Chicken Maranda
+
+Ingredients:
+- 1 large chicken, cooked, skinned and deboned
+- 1 can cream of chicken soup
+- 1 can cream of celery soup
+- 1 small can Pet milk (same amount of regular milk may be used)
+- 1 Tbsp. sage
+- 1 pkg. cornbread mix
+- 1 c. chicken broth
+
+Directions:
+1. Put chicken in large casserole dish.
+2. Spread chicken soup, celery soup and milk over chicken.
+3. Mix all these well with chicken.
+4. Mix remaining ingredients and add last for topping. (Can use cornmeal and egg with sage and chicken broth instead of packaged mixes.
+5. Add cornbread last.) Bake at 450° for 20 minutes or until bread is golden brown.","Chicken Maranda
+
+Ingredients:
+- 1 large chicken, cooked, skinned and deboned
+- 1 can cream of chicken soup
+- 1 can cream of celery soup
+- 1 small can Pet milk (same amount of regular milk may be used)
+- 1 Tbsp. sage
+- 1 pkg. cornbread mix
+- 1 c. chicken broth
+
+Directions:
+1. Mix all ingredients together.
+2. Pour into a greased 9 x 13-inch pan.
+3. Bake at 350° for 45 minutes.","Chicken Maranda
+
+Ingredients:
+- 1 large chicken, cooked, skinned and deboned
+- 1 can cream of chicken soup
+- 1 can cream of celery soup
+- 1 small can Pet milk (same amount of regular milk may be used)
+- 1 Tbsp. sage
+- 1 pkg. cornbread mix
+- 1 c. chicken broth
+
+Directions:
+1. Mix all ingredients together and pour into a greased 9 x 13-inch pan.
+2. Bake at 350° for 45 minutes.",0.9481231570243835,0.9472466111183167
+"Create the recipe 'Pork Medallions'. Use these ingredients:
+- 1 lb. lean, boneless pork tenderloins, thinly sliced
+- 1 1/2 Tbsp. olive oil
+- 3 cloves garlic
+- 1/4 tsp. rosemary
+- 2 1/2 Tbsp. lemon juice (fresh)
+- 1/4 tsp. salt
+- 1/4 tsp. black pepper","Pork Medallions
+
+Ingredients:
+- 1 lb. lean, boneless pork tenderloins, thinly sliced
+- 1 1/2 Tbsp. olive oil
+- 3 cloves garlic
+- 1/4 tsp. rosemary
+- 2 1/2 Tbsp. lemon juice (fresh)
+- 1/4 tsp. salt
+- 1/4 tsp. black pepper
+
+Directions:
+1. Combine olive oil and garlic in blender or food processor. Process, then add rosemary and whirl 1 minute more.","Pork Medallions
+
+Ingredients:
+- 1 lb. lean, boneless pork tenderloins, thinly sliced
+- 1 1/2 Tbsp. olive oil
+- 3 cloves garlic
+- 1/4 tsp. rosemary
+- 2 1/2 Tbsp. lemon juice (fresh)
+- 1/4 tsp. salt
+- 1/4 tsp. black pepper
+
+Directions:
+1. In a small bowl, mix together garlic, rosemary, lemon juice, salt and pepper.
+2. Place pork slices in a shallow dish and brush with garlic mixture.
+3. Cover and refrigerate for 2 hours or overnight.
+4. Heat oil in a large skillet over medium-high heat.
+5. Remove pork from marinade, letting any excess liquid drip off.
+6. Cook pork for 3 to 4 minutes on each side, or until browned and cooked through.
+7. Serve hot.","Pork Medallions
+
+Ingredients:
+- 1 lb. lean, boneless pork tenderloins, thinly sliced
+- 1 1/2 Tbsp. olive oil
+- 3 cloves garlic
+- 1/4 tsp. rosemary
+- 2 1/2 Tbsp. lemon juice (fresh)
+- 1/4 tsp. salt
+- 1/4 tsp. black pepper
+
+Directions:
+1. In a small bowl, mix together the olive oil, garlic, rosemary, lemon juice, salt and pepper.
+2. Place pork slices in a shallow dish and brush with the marinade.
+3. Cover and refrigerate for at least 2 hours or overnight.
+4. Preheat grill to medium-high heat.
+5. Remove pork from marinade and cook for 3 to 4 minutes per side, or until cooked through.
+6. Serve with your favorite sauce.",0.942211925983429,0.9442022442817688
+"Create the recipe 'Corn Casserole'. Use these ingredients:
+- 1/2 c. margarine
+- 1 red or green pepper, chopped
+- 1 medium onion, chopped
+- 1 (17 oz.) can corn
+- 1 (17 oz.) can creamed corn
+- 3 eggs, slightly beaten
+- 1 pkg. corn muffin mix
+- 1 c. shredded Cheddar cheese","Corn Casserole
+
+Ingredients:
+- 1/2 c. margarine
+- 1 red or green pepper, chopped
+- 1 medium onion, chopped
+- 1 (17 oz.) can corn
+- 1 (17 oz.) can creamed corn
+- 3 eggs, slightly beaten
+- 1 pkg. corn muffin mix
+- 1 c. shredded Cheddar cheese
+
+Directions:
+1. Saute the pepper and onion in the margarine.
+2. In large bowl, combine the can of corn with the liquid, the creamed corn, the eggs and the muffin mix.
+3. Add the pepper and onion mixture and mix well.
+4. Pour into a well-greased 2-quart casserole.
+5. Top with the grated cheese.
+6. Bake at 350° for 55 to 65 minutes.","Corn Casserole
+
+Ingredients:
+- 1/2 c. margarine
+- 1 red or green pepper, chopped
+- 1 medium onion, chopped
+- 1 (17 oz.) can corn
+- 1 (17 oz.) can creamed corn
+- 3 eggs, slightly beaten
+- 1 pkg. corn muffin mix
+- 1 c. shredded Cheddar cheese
+
+Directions:
+1. Melt margarine in skillet.
+2. Add pepper and onion.
+3. Cook until tender.
+4. Add corn and creamed corn.
+5. Stir in eggs.
+6. Pour into greased 9 x 13-inch pan.
+7. Sprinkle with muffin mix and cheese.
+8. Bake at 350° for 45 minutes.","Corn Casserole
+
+Ingredients:
+- 1/2 c. margarine
+- 1 red or green pepper, chopped
+- 1 medium onion, chopped
+- 1 (17 oz.) can corn
+- 1 (17 oz.) can creamed corn
+- 3 eggs, slightly beaten
+- 1 pkg. corn muffin mix
+- 1 c. shredded Cheddar cheese
+
+Directions:
+1. Melt margarine in skillet and add pepper and onion.
+2. Cook until tender.
+3. Add corn and cook until heated through.
+4. Stir in eggs and mix well.
+5. Add muffin mix and stir until well combined.
+6. Pour into greased 9 x 13-inch baking dish.
+7. Sprinkle with cheese.
+8. Bake at 350° for 45 minutes.",0.9615687727928162,0.9587777853012085
