@@ -1,0 +1,34 @@
+# Recipe Lab Gradio demo
+
+This folder contains both a static HTML/CSS preview and a Gradio app connected to the repository's base model and LoRA adapter.
+
+## Start the app after installation
+
+Open **Anaconda Prompt** each time you want to run the app, then enter:
+
+```powershell
+conda activate recipe-lab
+cd /d C:\Users\ELITEBOOK\Documents\GitHub\Fine-tuning-llama-3-LoRa-
+python .\gradio-demo-template\app.py
+```
+
+Open the local URL printed by Gradio (normally `http://127.0.0.1:7860`). Stop the app with `Ctrl+C`.
+
+The commands above assume the `recipe-lab` environment and packages have already been installed. For a first-time setup, run these once in **Anaconda Prompt**:
+
+```powershell
+conda create -n recipe-lab python=3.11 -y
+conda activate recipe-lab
+cd /d C:\Users\ELITEBOOK\Documents\GitHub\Fine-tuning-llama-3-LoRa-
+python -m pip install -r .\gradio-demo-template\requirements.txt
+```
+
+The app loads `unsloth/Llama-3.2-3B-Instruct` and the adapter in `lora_adapters/recipe-lora-3b-instruct`. It runs the base model with the adapter disabled, then runs the same prompt with the adapter enabled. Model loading is deferred until the first comparison.
+
+The Llama checkpoint may require accepting its Hugging Face terms. If Hugging Face asks you to authenticate, sign in with `hf auth login` or set an `HF_TOKEN` environment variable in your terminal before launching the app. Do not put access tokens in this folder or commit them.
+
+A CUDA-capable GPU is recommended. Without one, the app uses CPU and generation can be very slow; available memory must also be sufficient to load the 3B model. The adapter is loaded from the local repository, so keep the `lora_adapters` folder in place.
+
+## Static preview
+
+Open `index.html` in a browser to view the HTML/CSS mockup. It is not connected to model inference; run `app.py` for the working Gradio interface.
