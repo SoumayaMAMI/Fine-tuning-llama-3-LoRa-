@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ed">
+    <title>Recipe Lab — Base vs LoRA</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Recipe Lab home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>recipe<span class="brand-light">lab</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="project-label">LLAMA 3.2 · RECIPE FINE-TUNING</span>
+          <span class="preview-pill"><span class="status-dot"></span> UI PREVIEW</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MODEL TASTE TEST</p>
+            <h1>Same ingredients.<br><span>Different training.</span></h1>
+            <p class="intro-text">
+              Give both models the same recipe request and see how a little
+              fine-tuning can change the answer.
+            </p>
+          </div>
+          <div class="intro-art" aria-hidden="true">
+            <span class="art-sun"></span>
+            <span class="art-leaf leaf-one"></span>
+            <span class="art-leaf leaf-two"></span>
+            <span class="art-leaf leaf-three"></span>
+            <span class="art-caption">made with<br>a little extra care</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Recipe model comparison">
+          <aside class="prompt-panel">
+            <div class="panel-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>Your recipe brief</h2>
+                <p>Tell the models what’s cooking.</p>
+              </div>
+            </div>
+
+            <label class="sr-only" for="recipe-prompt">Describe the recipe you want</label>
+            <textarea id="recipe-prompt" maxlength="500" placeholder="I have chickpeas, spinach, and coconut milk. Make me a cozy weeknight dinner..."></textarea>
+            <div class="input-meta">
+              <span>Be as specific as you like</span>
+              <span id="char-count">0 / 500</span>
+            </div>
+
+            <p class="suggestion-label">NEED A STARTING POINT?</p>
+            <div class="prompt-chips">
+              <button class="prompt-chip" type="button" data-prompt="Make a quick dinner with chicken, rice, and tomatoes.">🍅 &nbsp;Weeknight dinner</button>
+              <button class="prompt-chip" type="button" data-prompt="Create a vegetarian recipe using chickpeas, spinach, and coconut milk.">🌿 &nbsp;Plant-powered</button>
+              <button class="prompt-chip" type="button" data-prompt="I have apples, oats, and cinnamon. Suggest a simple dessert.">🍎 &nbsp;Something sweet</button>
+            </div>
+
+            <button class="generate-button" id="generate-button" type="button">
+              <span>Compare the models</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="connect-note">Template preview only — connect your model to generate live answers.</p>
+          </aside>
+
+          <section class="results-panel" aria-live="polite">
+            <div class="results-heading">
+              <div>
+                <span class="step-number">02</span>
+                <h2>Two takes on your recipe</h2>
+              </div>
+              <span class="same-prompt"><span aria-hidden="true">↳</span> SAME PROMPT</span>
+            </div>
+
+            <div class="model-grid">
+              <article class="model-card base-card">
+                <div class="model-card-top">
+                  <div class="model-icon base-icon" aria-hidden="true">B</div>
+                  <div class="model-name">
+                    <h3>Base model</h3>
+                    <p>Llama 3.2 · original</p>
+                  </div>
+                  <span class="model-tag">STARTING POINT</span>
+                </div>
+                <div class="sample-label"><span></span> SAMPLE OUTPUT</div>
+                <div class="recipe-output">
+                  <h4>Tomato Chicken Rice</h4>
+                  <p class="recipe-description">A straightforward one-pot meal with tender chicken and tomato-seasoned rice.</p>
+                  <div class="recipe-subhead">YOU’LL NEED</div>
+                  <ul>
+                    <li>Chicken, rice &amp; chopped tomatoes</li>
+                    <li>Onion, garlic &amp; a little oil</li>
+                    <li>Salt, pepper &amp; your favorite herbs</li>
+                  </ul>
+                  <div class="recipe-subhead">THE SHORT VERSION</div>
+                  <p class="recipe-steps">Cook the onion and chicken in a pot. Stir in rice and tomatoes, add water, then simmer until the rice is tender and the chicken is cooked through.</p>
+                </div>
+                <div class="card-foot"><span>General-purpose answers</span><span aria-hidden="true">↗</span></div>
+              </article>
+
+              <article class="model-card lora-card">
+                <div class="model-card-top">
+                  <div class="model-icon lora-icon" aria-hidden="true">L</div>
+                  <div class="model-name">
+                    <h3>Recipe LoRA</h3>
+                    <p>Llama 3.2 · recipe-tuned</p>
+                  </div>
+                  <span class="model-tag tuned-tag"><span></span> FINE-TUNED</span>
+                </div>
+                <div class="sample-label"><span></span> SAMPLE OUTPUT</div>
+                <div class="recipe-output">
+                  <h4>One-Pot Tomato Chicken &amp; Rice</h4>
+                  <p class="recipe-description">A cozy, savory dinner where the rice simmers right in the tomato-rich cooking liquid.</p>
+                  <div class="recipe-subhead">INGREDIENTS <span>· 4 servings</span></div>
+                  <ul>
+                    <li>450 g chicken, cut into bite-size pieces</li>
+                    <li>1 cup rice &nbsp;·&nbsp; 1 can chopped tomatoes</li>
+                    <li>1 small onion, 2 garlic cloves, 2 cups broth</li>
+                    <li>1 tsp paprika, salt, pepper &amp; olive oil</li>
+                  </ul>
+                  <div class="recipe-subhead">LET’S MAKE IT</div>
+                  <ol>
+                    <li>Soften onion in oil; add garlic and paprika.</li>
+                    <li>Brown the chicken, then stir in rice and tomatoes.</li>
+                    <li>Add broth, cover, and simmer 18–20 min. Rest 5 min before serving.</li>
+                  </ol>
+                </div>
+                <div class="card-foot tuned-foot"><span>Shaped by recipe examples</span><span aria-hidden="true">✳</span></div>
+              </article>
+            </div>
+
+            <p class="results-disclaimer">
+              <span aria-hidden="true">ⓘ</span>
+              Example responses shown for the design preview. A live app would generate both answers from your prompt.
+            </p>
+          </section>
+        </section>
+
+        <section class="how-it-works" aria-label="How the comparison works">
+          <span class="how-icon" aria-hidden="true">✳</span>
+          <p><strong>What’s a LoRA?</strong> It’s a small set of learned adjustments added to the original model—like giving a general cook a recipe book to practice from.</p>
+          <span class="how-divider" aria-hidden="true"></span>
+          <p class="how-models"><span class="legend-dot base-dot"></span> Base <span class="legend-dot lora-dot"></span> Fine-tuned</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>RECIPE LAB <span class="footer-divider">/</span> A MODEL COMPARISON DEMO</span>
+        <span>Built for learning, served with curiosity.</span>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
