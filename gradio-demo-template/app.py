@@ -10,7 +10,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 BASE_MODEL_NAME = "unsloth/Llama-3.2-3B-Instruct"
 ADAPTER_PATH = Path(__file__).resolve().parents[1] / "lora_adapters" / "recipe-lora-3b-instruct"
-MAX_NEW_TOKENS = 384
+MAX_NEW_TOKENS = 768
 
 CSS = """
 :root { --ink:#20352c; --green:#2f6349; --green-dark:#244b38; --muted:#748078; --paper:#f4f3ed; --line:#e6e5dc; }
@@ -170,19 +170,41 @@ with gr.Blocks(title="Recipe Lab — Base vs LoRA") as demo:
         with gr.Column(scale=1, min_width=270):
             with gr.Group(elem_classes="panel"):
                 gr.Markdown("### Your recipe brief", elem_classes="panel-title")
-                gr.Markdown("Tell both models what’s cooking.", elem_classes="panel-subtitle")
+                gr.Markdown(
+                    "For a fair comparison, use the recipe-title and ingredients format used in training.",
+                    elem_classes="panel-subtitle",
+                )
                 prompt = gr.Textbox(
                     label="YOUR RECIPE REQUEST",
-                    placeholder="I have chickpeas, spinach, and coconut milk. Make me a cozy weeknight dinner...",
+                    placeholder=(
+                        "Create the recipe 'Chicken, Rice, and Tomato Casserole'. "
+                        "Use these ingredients:\n- chicken breast\n- rice\n- tomatoes"
+                    ),
                     lines=5,
                     max_lines=8,
                     max_length=500,
                 )
                 gr.Examples(
                     examples=[
-                        ["Make a quick dinner with chicken, rice, and tomatoes."],
-                        ["Create a vegetarian recipe using chickpeas, spinach, and coconut milk."],
-                        ["I have apples, oats, and cinnamon. Suggest a simple dessert."],
+                        [
+                            "Create the recipe 'Toffee Brickle'. Use these ingredients:\n"
+                            "- unsalted soda crackers\n- 3/4 c. packed brown sugar\n"
+                            "- 2 sticks butter\n- 12 oz. bag chocolate chips"
+                        ],
+                        [
+                            "Create the recipe 'Chocolate Fudge'. Use these ingredients:\n"
+                            "- 1/2 c. margarine\n- 1 tall can evaporated milk\n"
+                            "- 4 c. sugar\n- 32 marshmallows\n- 4 sq. baking chocolate\n"
+                            "- 9 oz. bar milk chocolate\n- 12 oz. pkg. semi-sweet chocolate\n"
+                            "- 1 Tbsp. vanilla\n- 2 c. chopped nuts"
+                        ],
+                        [
+                            "Create the recipe 'Creole Green Beans'. Use these ingredients:\n"
+                            "- 1 green pepper, chopped\n- 1 onion, chopped\n"
+                            "- 2 Tbsp. bacon drippings\n- 1 Tbsp. flour\n- 1 tsp. salt\n"
+                            "- 1 tsp. sugar\n- dash of paprika\n- 1 (16 oz.) can tomatoes\n"
+                            "- 1 (16 oz.) can green peas"
+                        ],
                     ],
                     inputs=prompt,
                     label="Need a starting point?",
@@ -234,4 +256,5 @@ with gr.Blocks(title="Recipe Lab — Base vs LoRA") as demo:
 
 
 if __name__ == "__main__":
-    demo.queue().launch(css=CSS, theme=gr.themes.Base())
+    share = os.environ.get("GRADIO_SHARE", "").strip().lower() in {"1", "true", "yes"}
+    demo.queue().launch(share=share, css=CSS, theme=gr.themes.Base())

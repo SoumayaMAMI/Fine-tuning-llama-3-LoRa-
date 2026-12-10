@@ -23,6 +23,19 @@ cd /d C:\Users\ELITEBOOK\Documents\GitHub\Fine-tuning-llama-3-LoRa-
 python -m pip install -r .\gradio-demo-template\requirements.txt
 ```
 
+## Run from Google Colab
+
+In Colab, select a GPU runtime, then clone or update the repository and install dependencies. Launch with sharing enabled so Colab prints a browser-accessible Gradio URL:
+
+```python
+%cd /content/Fine-tuning-llama-3-LoRa-
+!git pull origin main
+!pip install -r gradio-demo-template/requirements.txt
+!GRADIO_SHARE=1 python gradio-demo-template/app.py
+```
+
+Open the `https://....gradio.live` URL printed in the output, not the `127.0.0.1` URL. The share link is temporary and anyone who has it can access the running demo; stop the Colab cell when finished.
+
 The app loads `unsloth/Llama-3.2-3B-Instruct` and the adapter in `lora_adapters/recipe-lora-3b-instruct`. It runs the base model with the adapter disabled, then runs the same prompt with the adapter enabled. Model loading is deferred until the first comparison.
 
 The Llama checkpoint may require accepting its Hugging Face terms. If Hugging Face asks you to authenticate, sign in with `hf auth login` or set an `HF_TOKEN` environment variable in your terminal before launching the app. Do not put access tokens in this folder or commit them.
