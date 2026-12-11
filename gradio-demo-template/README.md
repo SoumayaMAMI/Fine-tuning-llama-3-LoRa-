@@ -36,6 +36,8 @@ In Colab, select a GPU runtime, then clone or update the repository and install 
 
 Open the `https://....gradio.live` URL printed in the output, not the `127.0.0.1` URL. The share link is temporary and anyone who has it can access the running demo; stop the Colab cell when finished.
 
+For a separate **Start app** and **Stop app** control, use the matching cells in `demo.ipynb`. The direct command above runs in the foreground; in that case, stop it with **Runtime → Interrupt execution** in Colab.
+
 The app loads `unsloth/Llama-3.2-3B-Instruct` and lets you choose between two prompt/adapter styles:
 
 - **Title + ingredients (v1):** uses the existing adapter at `lora_adapters/recipe-lora-3b-instruct` and requires an ingredient list.

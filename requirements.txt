@@ -1,0 +1,16 @@
+# Notebook dependencies. Install in a Google Colab/Linux GPU runtime.
+# Colab supplies CUDA-enabled PyTorch; do not replace it with a generic torch wheel.
+unsloth
+datasets
+pandas
+numpy
+requests
+peft
+transformers
+accelerate
+safetensors
+matplotlib
+scipy
+rouge-score
+sacrebleu
+bert-score

@@ -1,23 +1,35 @@
-# Fine-tuning-llama-3-LoRa-
+# Fine-tuning Llama 3.2 with LoRA
 
-Fine-tune `unsloth/Llama-3.2-3B-Instruct` with LoRA on cleaned RecipeNLG recipes, then compare the instruction-tuned base model with its newly trained adapter.
+This project fine-tunes `unsloth/Llama-3.2-3B-Instruct` on recipe data, then compares the base model with its LoRA adapters. It includes notebooks for data preparation, LoRA/QLoRA training, evaluation, and a Gradio demo.
 
-The pipeline prepares complete recipe targets, filters rows without a title, ingredients, or directions, creates reproducible 80/10/10 train/validation/test splits, and evaluates the adapter on the held-out test split. The previous `unsloth/Llama-3.2-3B` adapter is a separate legacy experiment and is not compatible with the Instruct checkpoint.
+## Requirements
 
-Run `Data_preparation.ipynb` when you need to create or update the splits, then commit and push the generated CSVs in `dataset_splits/`.
+- **Google Colab with a GPU T4 runtime** for LoRA/QLoRA training.
+- **Internet access** to install notebook dependencies and download the base model.
+- **Hugging Face access** to `unsloth/Llama-3.2-3B-Instruct`. Accept the model terms and authenticate if Hugging Face requests it.
+- **A GitHub token only for training workflows that publish checkpoints or adapters.** It needs repository Contents read/write access. Enter it when prompted; never put the token in a notebook, README, or commit.
+- **For local Gradio use:** Python 3.11 is recommended, along with the packages in [`gradio-demo-template/requirements.txt`](gradio-demo-template/requirements.txt). A CUDA GPU is recommended for inference; CPU mode may be very slow.
 
-For training, run `LoRA_training.ipynb` by itself in a GPU runtime. It loads the Instruct model and published splits in that same runtime, attaches a fresh adapter, and uses a GitHub token to store checkpoints and publish the adapter. You do not need to run `Model_loading.ipynb` or `lora_implementation.ipynb` first; those notebooks are optional baseline/setup demonstrations with their own runtime state.
+Install the shared notebook dependencies in a Colab GPU runtime with `!pip install -r requirements.txt`. Some notebooks also install task-specific packages in their own setup cells. The root requirements file is for the notebook workflows, not for local Windows installation; it leaves PyTorch to Colab so its CUDA-enabled build is preserved. The Gradio app has a separate [`requirements.txt`](gradio-demo-template/requirements.txt). Run the notebooks in Colab, preferably in a fresh runtime for each training run. Training requires a CUDA GPU; data preparation does not. Keep the existing `dataset_splits/` and `lora_adapters/` folders if you want to use the published data and adapters without generating them again.
 
-Start training in a fresh GPU runtime. The training notebook places the model on the GPU explicitly and stops before training if any model weights were offloaded to disk.
+## Workflow
 
-After the adapter and splits are published, run `Recipe_LoRA_Evaluation.ipynb` to compare the base model and adapter without retraining.
+1. Run [`Data_preparation.ipynb`](Data_preparation.ipynb) only when creating or updating the cleaned data and reproducible train/validation/test splits.
+2. Run [`LoRA_training.ipynb`](LoRA_training.ipynb) in a fresh GPU runtime to train the title-and-ingredients adapter (v1).
+3. Optionally run [`LoRA_training_title_only.ipynb`](LoRA_training_title_only.ipynb) in a fresh GPU runtime to train the title-only adapter (v2).
+4. Use [`Recipe_LoRA_Evaluation.ipynb`](Recipe_LoRA_Evaluation.ipynb) or [`Recipe_LoRA_Evaluation_v1_v2.ipynb`](Recipe_LoRA_Evaluation_v1_v2.ipynb) to compare the base model and adapters. The QLoRA notebooks provide a separate QLoRA experiment.
 
-For the QLoRA comparison, run `QLoRA_Evaluation_Loss _Curves.ipynb` after the QLoRA adapter and training logs are available in the Colab runtime. It reuses the saved LoRA answers for the same 50 questions as `50qst_Evaluation.ipynb`, generates only the QLoRA answers, and compares LoRA with QLoRA using ROUGE-1/2/L and sentence BLEU. It also compares their training/validation loss curves. The final cell downloads the per-question comparison CSV, summary CSV, loss logs, run summary, and plot individually; no GitHub token or ZIP extraction is needed.
+The evaluation and training notebooks are independent workflows; the optional baseline notebooks [`Model_loading.ipynb`](Model_loading.ipynb) and [`lora_implementation.ipynb`](lora_implementation.ipynb) are not prerequisites for training.
 
-The earlier 20-question BERTScore CSV remains in the results folder as a historical artifact; this evaluation notebook does not load or use it.
+## Run the Gradio app locally
 
-For an additional experiment that teaches the adapter to generate a complete recipe from its title alone, run `LoRA_training_title_only.ipynb` in a fresh GPU runtime. It mixes title-only and title-plus-ingredients prompts within the existing train and validation splits, leaves the held-out test split unchanged, and publishes to a separate v2 checkpoint and adapter path. The original training notebook and v1 adapter remain untouched.
+From the repository root in PowerShell:
 
-After publishing v2, run `Recipe_LoRA_Evaluation_v1_v2.ipynb` to compare the base model and both adapters across both prompt styles. The Gradio demo lets you choose v1 (title plus ingredients) or v2 (title only); v2 becomes available after its adapter is published and pulled into the app checkout.
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\gradio-demo-template\requirements.txt
+.\.venv\Scripts\python.exe .\gradio-demo-template\app.py
+```
 
-The new training requires a fresh GPU run. Existing notebook outputs are cleared where they referred to the old model, datasets, or generations; no training was performed as part of these code changes.
+Open the local URL printed by Gradio, normally `http://127.0.0.1:7860`. Stop the app with `Ctrl+C`. The v2 option is available only if its adapter has been trained and is present in `lora_adapters/`. To run the demo in Colab and receive a share URL, use [`gradio-demo-template/demo.ipynb`](gradio-demo-template/demo.ipynb); the URL is temporary and works only while the app is running.
+
