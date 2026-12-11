@@ -1,50 +1,163 @@
-/* Recipe Lab - static preview extras.
-   Colours, typography, hero, sheets, buttons, cards and results come from gradio_theme.css (loaded first). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
-button, input, textarea { font: inherit; }
-button { cursor: pointer; }
-button:disabled { opacity: .45; cursor: not-allowed; }
-code { padding: 1px 6px; border-radius: 6px; background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
 
-.page { width: min(1200px, 100%); margin: 0 auto; padding: 0 32px 40px; }
-.layout { display: grid; grid-template-columns: minmax(320px, 4fr) 9fr; gap: 20px; align-items: start; scroll-margin-top: 16px; }
-.stack { display: flex; flex-direction: column; gap: 20px; }
-.rl-sheet { display: flex; flex-direction: column; }
-.rl-side { position: static; }
-@media (min-height: 940px) and (min-width: 981px) { .rl-side { position: sticky; top: 16px; } }
-.result-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.rl-card { display: flex; flex-direction: column; }
+button,
+input,
+textarea {
+  font: inherit;
+}
 
-.field { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.field > label, .field > legend { padding: 0; color: var(--ink); font-size: 14px; font-weight: 600; }
-.field > legend { margin-bottom: 8px; }
-.field[hidden] { display: none; }
-input[type="text"], textarea { width: 100%; resize: vertical; }
-textarea { min-height: 72px; }
-.rl-cta, .rl-ghost { width: 100%; cursor: pointer; border: 0; }
-.rl-ghost { border: 1.5px solid #cfd6d1; }
-.rl-chip { width: auto; border: 1px solid #cfd6d1; background: var(--card); color: var(--ink); border-radius: 999px; min-height: 38px; padding: 0 16px; font-size: 13.5px; font-weight: 500; }
-.rl-chip:hover { border-color: var(--slate); background: var(--paper); }
-.rl-sheet button { border-radius: 999px; font-weight: 600; transition: all .2s; }
-.tip { font-size: 13.5px; }
+button {
+  cursor: pointer;
+  border-radius: var(--radius);
+}
 
-/* Option rows, vote pills: native radios drive the selected look */
-.rl-styles .wrap, .rl-vote .wrap { display: grid; gap: 10px; }
-.rl-styles label:has(input:checked) { border-color: var(--slate) !important; background: var(--paper) !important; }
-.rl-styles label:has(input:checked)::before { border-color: var(--slate); background: radial-gradient(circle, var(--slate) 46%, transparent 52%); }
-.rl-vote label:has(input:checked) { border-color: var(--slate) !important; background: var(--slate) !important; color: #fff !important; }
-.rl-vote label:nth-child(1):has(input:checked) { border-color: var(--base) !important; background: var(--base) !important; }
-.rl-vote label:nth-child(2):has(input:checked) { border-color: var(--lora) !important; background: var(--lora) !important; }
-.rl-styles label:focus-within, .rl-vote label:focus-within { outline: 2px solid var(--lora); outline-offset: 2px; }
+button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
 
-.rl-answer { white-space: pre-wrap; }
-.rl-answer:empty::before { content: attr(data-empty); display: block; padding: 90px 10px 0; text-align: center; color: #8d9a9c; font-size: 14.5px; white-space: normal; }
-.rl-answer.loading { color: transparent; background: linear-gradient(100deg, #eef1ee 30%, #f8faf8 50%, #eef1ee 70%) 0 0 / 220% 100%; animation: shimmer 1.2s linear infinite; }
-.rl-answer.loading::before { content: none; }
-@keyframes shimmer { to { background-position: -120% 0; } }
-.rl-card > .rl-answer { margin: 0 0 14px; }
+.preview-page {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 48px) 30px;
+}
 
-@media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { .page { padding: 0 16px 28px; } .result-row { grid-template-columns: 1fr; } .rl-vote .wrap { grid-template-columns: 1fr 1fr; } }
+.brief-form {
+  display: grid;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.field textarea {
+  min-height: 72px;
+}
+
+.field[hidden] {
+  display: none;
+}
+
+.rl-styles label:has(input:checked),
+.rl-vote label:has(input:checked) {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+
+.rl-styles input,
+.rl-vote input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rl-answer {
+  min-height: clamp(320px, 48vh, 520px);
+  max-height: max(72vh, 320px);
+  margin: 0 0 14px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.rl-answer:empty::before {
+  display: block;
+  padding: 90px 10px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  white-space: normal;
+}
+
+#out-base:empty::before {
+  content: "The base model's recipe will appear here.";
+}
+
+#out-lora:empty::before {
+  content: "The selected adapter's recipe will appear here.";
+}
+
+.rl-answer.loading {
+  color: transparent;
+  background: linear-gradient(100deg, #eee9e2 30%, #fffdf9 50%, #eee9e2 70%) 0 0 / 220% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.rl-answer.loading::before {
+  content: none;
+}
+
+@keyframes shimmer {
+  to { background-position: -120% 0; }
+}
+
+@media (max-width: 620px) {
+  .rl-answer {
+    min-height: 320px;
+    max-height: none;
+  }
+}
+
+.feedback-row {
+  display: flex;
+}
+
+.feedback-row .field {
+  flex: 1 1 360px;
+}
+
+.feedback-row button {
+  align-self: end;
+}
+
+.rl-thanks {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-left: 3px solid #31965b;
+  border-radius: var(--radius);
+  background: #eaf6ef;
+  color: #1d6b3d;
+  font-size: 13px;
+}
+
+.rl-thanks.warn {
+  border-color: var(--red);
+  background: #f9e9e4;
+  color: #8f2817;
+}
+
+.tip {
+  font-size: 13px;
+}
+
+.code,
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--soft);
+}

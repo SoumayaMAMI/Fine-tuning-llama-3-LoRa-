@@ -3,114 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f4f1">
-  <title>Recipe Lab: Base vs LoRA</title>
-  <!-- Shared design (same file the Gradio app uses), then page-specific extras -->
+  <meta name="theme-color" content="#fffdf9">
+  <title>Recipe Lab — Design 2 Cookbook</title>
   <link rel="stylesheet" href="gradio_theme.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="page">
-  <nav class="rl-nav">
-    <a class="rl-wordmark" href="#">Recipe Lab</a>
-    <div class="rl-links"><a href="#compare">Compare</a><a href="#about">How it works</a></div>
-    <span class="rl-model">Llama 3.2 3B Instruct</span>
+<div class="preview-page">
+  <nav class="top">
+    <a class="wordmark" href="#">Recipe<i>Lab</i></a>
+    <div><a href="#try">Try it</a><a href="#about">How it works</a><span class="model">Llama 3.2 3B</span></div>
   </nav>
 
-  <section class="rl-hero">
+  <section class="hero">
     <div>
-      <h1>The same recipe request, answered by two different cooks.</h1>
-      <p>Give a base Llama model and a recipe-tuned LoRA the exact same brief. Read both answers side by side, then tell us which one you would actually cook from.</p>
-      <div class="rl-hero-actions">
-        <a class="rl-btn dark" href="#compare">Start comparing</a>
-        <a class="rl-btn line" href="#about">How it works</a>
-      </div>
-      <div class="rl-key"><span>Base model</span><span class="lora">Recipe LoRA</span></div>
+      <h1>One recipe request <em>Two cooks</em></h1>
+      <p>A base Llama model and a recipe-tuned adapter get the exact same brief. Read both side by side and choose the one you would really cook from</p>
+      <a class="hero-cta" href="#try">Start cooking &rarr;</a>
+      <div class="key"><span>Base model</span><span class="lora">Recipe adapter</span></div>
     </div>
-    <figure class="rl-hero-photo" role="img" aria-label="A kitchen counter with avocado, tomatoes, asparagus, mushrooms and pantry jars"></figure>
+    <figure class="hero-photo" role="img" aria-label="Ingredients and kitchen tools on a kitchen counter"></figure>
   </section>
 
-  <main class="layout" id="compare">
-    <aside class="rl-sheet rl-side">
-      <div><h2 class="rl-h">Your brief</h2><p class="rl-sub">Choose how the model should be asked, then name the recipe.</p></div>
-
-      <fieldset class="field">
-        <legend>Training style</legend>
-        <div class="rl-styles"><div class="wrap">
-          <label><input type="radio" name="style" value="v1" checked>Title + ingredients (v1)</label>
-          <label><input type="radio" name="style" value="v2">Title only (v2)</label>
-        </div></div>
-      </fieldset>
-      <div class="rl-note" id="style-note"></div>
-
-      <div class="field">
-        <label for="title">Recipe title</label>
-        <input id="title" type="text" maxlength="150" placeholder="e.g. Chicken, Rice, and Tomato Casserole" autocomplete="off">
+  <main>
+    <section class="sec" id="try">
+      <div class="bd">
+        <h2>The brief</h2>
+        <p>Pick how to ask, name the recipe, list what you have</p>
+        <div class="brief-form">
+          <div class="field style-field">
+            <span class="lab">Style</span>
+            <div class="rl-styles"><div class="wrap">
+              <label><input type="radio" name="style" value="v1" checked>Title + ingredients (v1)</label>
+              <label><input type="radio" name="style" value="v2">Title only (v2)</label>
+              <label><input type="radio" name="style" value="qlora">Title + ingredients (QLoRA)</label>
+            </div></div>
+            <div class="rl-note" id="style-note"></div>
+          </div>
+          <div class="field title-field">
+            <label for="title">Recipe title</label>
+            <input id="title" type="text" maxlength="150" value="Toffee Brickle" placeholder="e.g. Chicken, Rice, and Tomato Casserole" autocomplete="off">
+            <span class="lab">Recipe ideas</span>
+            <div class="chips" id="picks"></div>
+          </div>
+          <div class="field ingredients-field" id="ingredients-field">
+            <label for="ingredients">Ingredients, one per line</label>
+            <textarea id="ingredients" rows="5" maxlength="1500" placeholder="- chicken breast&#10;- rice&#10;- tomatoes">- unsalted soda crackers
+- 3/4 c. packed brown sugar
+- 2 sticks butter
+- 12 oz. bag chocolate chips</textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="cta" id="compare-btn" type="button">Compare both models</button>
+          <button class="ghost" id="reset" type="button">Start over</button>
+        </div>
+        <p class="hint">Press Enter in the title box, or Ctrl + Enter anywhere, to compare.</p>
       </div>
-      <div class="field" id="ingredients-field">
-        <label for="ingredients">Ingredients, one per line</label>
-        <textarea id="ingredients" rows="5" maxlength="1500" placeholder="- chicken breast&#10;- rice&#10;- tomatoes"></textarea>
-      </div>
+    </section>
 
-      <p class="rl-small">Need a starting point?</p>
-      <div class="rl-chips" id="picks"></div>
-
-      <button class="rl-cta" id="compare-btn" type="button" disabled>Compare both models</button>
-      <button class="rl-ghost" id="reset" type="button">Start over</button>
-      <p class="rl-sub tip">Press Enter in the title box, or Ctrl + Enter anywhere, to compare.</p>
-    </aside>
-
-    <div class="stack">
-      <section class="rl-sheet" aria-live="polite">
-        <div><h2 class="rl-h">Side by side</h2><p class="rl-sub">Both answers come from exactly the same prompt.</p></div>
+    <section class="sec" id="compare" aria-live="polite">
+      <div class="bd">
+        <h2>Side by side</h2>
+        <p>Both answers come from exactly the same prompt.</p>
         <div class="rl-status" id="status"></div>
-
-        <div class="result-row">
-          <article class="rl-card">
-            <div class="rl-answer-head base"><h3>Base model</h3><p>Llama 3.2 as released</p></div>
-            <div class="rl-answer" id="out-base" data-empty="The original model's recipe will appear here."></div>
-            <button class="rl-ghost" data-copy="out-base" type="button">Copy answer</button>
+        <div class="spread">
+          <article class="spread-card b">
+            <div class="answer-head base"><span class="k">Base model</span><h3>Llama 3.2 as released</h3></div>
+            <div class="answer-content rl-answer rl-base-answer" id="out-base"></div>
+            <button class="ghost" data-copy="out-base" type="button">Copy answer</button>
           </article>
-          <article class="rl-card">
-            <div class="rl-answer-head lora"><h3>Recipe LoRA</h3><p>Adapter for the chosen style</p></div>
-            <div class="rl-answer" id="out-lora" data-empty="The fine-tuned recipe will appear here."></div>
-            <button class="rl-ghost" data-copy="out-lora" type="button">Copy answer</button>
+          <article class="spread-card l">
+            <div class="answer-head lora"><span class="k">Recipe adapter</span><h3>Selected fine-tuned model</h3></div>
+            <div class="answer-content rl-answer rl-lora-answer" id="out-lora"></div>
+            <button class="ghost" data-copy="out-lora" type="button">Copy answer</button>
           </article>
         </div>
-
         <div id="glance"></div>
-        <button class="rl-ghost" id="download" type="button" disabled>Download comparison</button>
-        <p class="rl-sub tip">Sample answers for the design preview. Run <code>app.py</code> to generate live ones.</p>
-      </section>
+        <button class="ghost" id="download" type="button" disabled>Download comparison</button>
+        <p class="hint">Sample answers for this design preview. Run <code>app.py</code> to generate live ones.</p>
+      </div>
+    </section>
 
-      <section class="rl-sheet">
-        <div><h2 class="rl-h">Which would you cook from?</h2><p class="rl-sub">One tap helps us improve the adapters.</p></div>
-        <fieldset class="field">
-          <legend>Your preference</legend>
-          <div class="rl-vote"><div class="wrap">
-            <label><input type="radio" name="vote" value="Base model">Base model</label>
-            <label><input type="radio" name="vote" value="LoRA adapter">LoRA adapter</label>
-            <label><input type="radio" name="vote" value="Both good">Both good</label>
-            <label><input type="radio" name="vote" value="Neither good">Neither good</label>
-          </div></div>
-        </fieldset>
-        <div class="field">
-          <label for="comment">What could be improved? (optional)</label>
-          <textarea id="comment" rows="2" maxlength="500" placeholder="Missing ingredients, unclear steps, a better result..."></textarea>
+    <section class="sec verdict-section">
+      <div class="bd">
+        <div><h2>The verdict</h2><p>One tap helps us improve the adapters.</p></div>
+        <div class="verdict-intro">I would cook from</div>
+        <div class="rl-vote"><div class="wrap">
+          <label><input type="radio" name="vote" value="Base model">the base model</label>
+          <label><input type="radio" name="vote" value="LoRA adapter">the LoRA</label>
+          <label><input type="radio" name="vote" value="Both good">both</label>
+          <label><input type="radio" name="vote" value="Neither good">neither</label>
+        </div></div>
+        <div class="feedback-row">
+          <div class="field comment">
+            <label for="comment">What could be improved? (optional)</label>
+            <textarea id="comment" rows="2" maxlength="500" placeholder="Missing ingredients, unclear steps, a better result..."></textarea>
+          </div>
+          <button class="cta" id="send" type="button">Send</button>
         </div>
-        <button class="rl-ghost" id="send" type="button">Send feedback</button>
         <div id="thanks"></div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <section class="rl-about" id="about">
-    <div><h3>What is a LoRA?</h3><p>A small set of learned adjustments added on top of a frozen model. Instead of retraining billions of weights, only a few million are trained on recipe examples, like handing a talented general cook a recipe book to practise from.</p></div>
-    <div class="base"><h3>The base model</h3><p>Llama 3.2 3B Instruct exactly as released. It answers every request with general-purpose knowledge and has never been trained on this recipe collection.</p></div>
-    <div class="lora"><h3>The two adapters</h3><p>Version 1 learned to turn a title and an ingredient list into a recipe. Version 2 learned to write a complete recipe from the title alone. Pick the one you want to test.</p></div>
+  <section class="about" id="about">
+    <div><h3>What is a LoRA?</h3><p>A small set of learned adjustments added on top of a frozen model. Only a few million weights are trained on recipe examples, like handing a talented general cook a recipe book to practise from.</p></div>
+    <div class="base"><h3>The base model</h3><p>Llama 3.2 3B Instruct exactly as released. It answers with general-purpose knowledge and has not been fine-tuned on this recipe training split.</p></div>
+    <div class="lora"><h3>The adapters</h3><p>Version 1 uses a title and ingredients, Version 2 writes from a title alone, and QLoRA uses a 4-bit base model during adapter training.</p></div>
   </section>
 
-  <footer class="rl-footer"><a class="rl-wordmark" href="#">Recipe Lab</a><span>A base model against a fine-tuned LoRA, on the same prompt.</span></footer>
+  <footer class="footer"><a class="wordmark" href="#">Recipe<i>Lab</i></a><span>A base model against a fine-tuned adapter, on the same prompt.</span></footer>
 </div>
 <div class="rl-float" id="toast" role="status"></div>
 <script src="app.js"></script>

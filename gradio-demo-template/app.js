@@ -10,6 +10,7 @@ const IDLE = "Choose a quick pick or write your own brief, then compare.";
 const NOTES = {
   v1: "<strong>Title and ingredients.</strong> The original training format: give a name and the ingredients you have.",
   v2: "<strong>Title only.</strong> The model invents the ingredients, quantities and steps from just a recipe name.",
+  qlora: "<strong>QLoRA.</strong> Uses the title-and-ingredients prompt with the quantized recipe adapter.",
 };
 const PICKS = [
   { label: "Toffee Brickle", title: "Toffee Brickle", style: "v1", ingredients: "- unsalted soda crackers\n- 3/4 c. packed brown sugar\n- 2 sticks butter\n- 12 oz. bag chocolate chips" },
@@ -37,11 +38,11 @@ function renderGlance(base = "", lora = "") {
   const rows = ["Words", "Ingredient lines", "Steps"].map((label, i) => {
     const top = Math.max(b[i], l[i], 1);
     const bw = has ? (b[i] / top) * 100 : 0, lw = has ? (l[i] / top) * 100 : 0;
-    return `<div class="rl-metric"><span>${label}</span><div class="rl-bars">
-      <div class="rl-bar"><i style="width:${bw}%"></i><b>${has ? b[i] : "-"}</b></div>
-      <div class="rl-bar lora"><i style="width:${lw}%"></i><b>${has ? l[i] : "-"}</b></div></div></div>`;
+    return `<div class="metric"><span>${label}</span><div class="bars">
+      <div class="bar"><i style="width:${bw}%"></i><b>${has ? b[i] : "-"}</b></div>
+      <div class="bar l"><i style="width:${lw}%"></i><b>${has ? l[i] : "-"}</b></div></div></div>`;
   }).join("");
-  el.glance.innerHTML = `<div class="rl-glance"><div class="rl-glance-head"><strong>At a glance</strong><span>Orange is the base model, purple is the recipe LoRA</span></div>${rows}</div>`;
+  el.glance.innerHTML = `<div class="glance"><div class="glance-head"><strong>At a glance</strong><span>Orange is the base model, purple is the selected adapter</span></div><div class="glance-grid">${rows}</div></div>`;
 }
 
 function syncStyle() { el.note.innerHTML = NOTES[getStyle()]; el.ingField.hidden = getStyle() === "v2"; }
@@ -50,7 +51,7 @@ function fill(p) { el.title.value = p.title; el.ingredients.value = p.ingredient
 
 function sampleFor(title, style, ingredients) {
   const base = `${title}\n\nA simple version: combine the main ingredients, cook until done, and season to taste. Serve warm.`;
-  const list = style === "v1" && ingredients.trim()
+  const list = style !== "v2" && ingredients.trim()
     ? ingredients.trim().split("\n").map((l) => `- ${l.replace(/^[-*•]\s*/, "")}`).join("\n")
     : "- 450 g main ingredient, prepared\n- 1 cup rice or pasta\n- 1 small onion, 2 garlic cloves\n- 2 cups broth\n- 1 tsp salt, pepper and olive oil";
   const lora = `${title}\n\nIngredients\n${list}\n\nDirections\n1. Prep everything: chop, measure and preheat as needed.\n2. Soften the onion in oil, add garlic and seasoning.\n3. Add the main ingredients and liquid, then cook until tender.\n4. Rest for 5 minutes, adjust seasoning, and serve.`;
@@ -60,7 +61,7 @@ function sampleFor(title, style, ingredients) {
 function runCompare() {
   if (el.compare.disabled) { el.title.focus(); toast("Add a recipe title first, or choose a quick pick."); return; }
   const style = getStyle();
-  if (style === "v1" && !el.ingredients.value.trim()) { el.ingredients.focus(); toast("The v1 style needs ingredients. Add a few, or switch to Title only."); return; }
+  if (style !== "v2" && !el.ingredients.value.trim()) { el.ingredients.focus(); toast("This style needs ingredients. Add a few, or switch to Title only."); return; }
   const { base, lora } = sampleFor(el.title.value.trim(), style, el.ingredients.value);
   el.compare.disabled = true; el.download.disabled = true;
   [el.outBase, el.outLora].forEach((o) => { o.textContent = ""; o.classList.add("loading"); });
@@ -84,7 +85,7 @@ function resetAll() {
 
 // --- wiring -------------------------------------------------------------------
 const chip = (label, onClick) => {
-  const b = document.createElement("button"); b.type = "button"; b.className = "rl-chip"; b.textContent = label;
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label;
   b.addEventListener("click", onClick); el.picks.appendChild(b);
 };
 PICKS.forEach((p) => chip(p.label, () => fill(p)));
@@ -117,4 +118,4 @@ el.send.addEventListener("click", () => {
   vote.checked = false; el.comment.value = "";
 });
 
-resetAll();
+fill(PICKS[0]); renderGlance(); setStatus(IDLE);

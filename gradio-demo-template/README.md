@@ -53,9 +53,9 @@ A CUDA-capable GPU is recommended. Without one, the app uses CPU and generation 
 
 ## Interface features
 
-- Two selectable training styles; the ingredients box hides itself in title-only (v2) mode.
+- Three selectable training styles: title plus ingredients (LoRA v1), title only (LoRA v2), and title plus ingredients (QLoRA). The ingredients box hides itself in title-only (v2) mode.
 - Quick-pick recipes, a **Surprise me** button, **Enter** in the title box to compare, and **Start over** to reset everything.
-- Side-by-side answer cards with photo headers. **Orange is the base model and purple is the recipe LoRA**, the same colour code as the human-evaluation sheets.
+- The **Design 2 Cookbook** layout: editorial hero, full-width sections with red headings, rounded side-by-side answer cards, and a verdict section. **Orange is the base model and purple is the selected adapter**, matching the human-evaluation colour code.
 - An "At a glance" chart comparing words, ingredient lines and steps, plus **Copy answer** buttons and **Download comparison**.
 - One-tap voting with an optional comment (still saved to `gradio_feedback.csv`).
 - Responsive layout for tablets and phones. The page always renders in its light design.
@@ -65,11 +65,11 @@ A CUDA-capable GPU is recommended. Without one, the app uses CPU and generation 
 | File | Purpose |
 | --- | --- |
 | `app.py` | Gradio app: model code, event handlers and page layout |
-| `gradio_theme.css` | All visual styling. Colours and fonts are the variables at the top (section 1) |
-| `assets/hero.jpg` | The kitchen photo used in the hero and the answer headers. Replace it with any landscape photo to change the look |
+| `gradio_theme.css` | Design 2 Cookbook styling shared by the live app and static preview |
+| `assets/hero.jpg` | The kitchen photo used in the hero. Replace it with another image to change the look |
 | `index.html`, `styles.css`, `app.js` | Static preview that reuses `gradio_theme.css` and simulates the flow with sample answers |
 
-Keep `gradio_theme.css` and the `assets` folder next to `app.py`; the app reads them at start-up. Fonts (Cormorant Garamond and Hanken Grotesk) load from Google Fonts, so an internet connection is needed to see them; without one the page falls back to Georgia and system fonts.
+Keep `gradio_theme.css` and the `assets` folder next to `app.py`; the app reads them at start-up. Fraunces and Inter load from Google Fonts, so an internet connection is needed to see them; without one the page falls back to Georgia and system fonts.
 
 ## Static preview
 
