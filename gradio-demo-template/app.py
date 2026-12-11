@@ -17,8 +17,10 @@ BASE_MODEL_NAME = "unsloth/Llama-3.2-3B-Instruct"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 INGREDIENTS_ADAPTER_PATH = PROJECT_ROOT / "lora_adapters" / "recipe-lora-3b-instruct"
 TITLE_ONLY_ADAPTER_PATH = PROJECT_ROOT / "lora_adapters" / "recipe-lora-3b-instruct-v2-title-only"
+QLORA_ADAPTER_PATH = PROJECT_ROOT / "recipe_qlora_instruct_adapters" / "recipe-lora-3b-instruct-qlora"
 INGREDIENTS_STYLE = "Title + ingredients (v1)"
 TITLE_ONLY_STYLE = "Title only (v2)"
+QLORA_STYLE = "Title + ingredients (QLoRA)"
 MAX_NEW_TOKENS = 768
 
 # All visual styling lives in gradio_theme.css (same folder as this file).
@@ -41,6 +43,9 @@ QUICK_PICKS = [
      INGREDIENTS_STYLE),
     ("Chicken rice casserole", "Chicken, Rice, and Tomato Casserole", "", TITLE_ONLY_STYLE),
     ("Lemon garlic shrimp pasta", "Lemon Garlic Shrimp Pasta", "", TITLE_ONLY_STYLE),
+    ("QLoRA Test", "Toffee Brickle",
+     "- unsalted soda crackers\n- 3/4 c. packed brown sugar\n- 2 sticks butter\n- 12 oz. bag chocolate chips",
+     QLORA_STYLE),
 ]
 
 # Recipe Lab is designed as a light page; stop Gradio from switching to its own dark mode.
@@ -97,6 +102,13 @@ def load_model_and_tokenizer():
             is_trainable=False,
         )
         available_adapters.add("title_only_v2")
+    if QLORA_ADAPTER_PATH.is_dir():
+        model.load_adapter(
+            str(QLORA_ADAPTER_PATH),
+            adapter_name="qlora_v1",
+            is_trainable=False,
+        )
+        available_adapters.add("qlora_v1")
     model.eval()
     return model, tokenizer, available_adapters
 
@@ -161,8 +173,15 @@ def build_prompt(recipe_title, ingredients, style):
             f"Create a complete recipe for '{title}'. Choose suitable ingredients, "
             "include quantities, and provide clear step-by-step directions."
         ), "title_only_v2"
+    if style == QLORA_STYLE:
+        ingredient_text = (ingredients or "").strip()
+        if not ingredient_text:
+            raise gr.Error("Add ingredients for the QLoRA training style.")
+        return (
+            f"Create the recipe '{title}'. Use these ingredients:\n"
+            f"{ingredient_text}"
+        ), "qlora_v1"
     raise gr.Error("Choose one of the available training styles.")
-
 
 
 # ----------------------------------------------------------------------------
@@ -179,6 +198,12 @@ def style_note_html(style):
                     'quantities and steps from just a recipe name.</div>')
         return ('<div class="rl-note warn"><strong>v2 adapter not found.</strong> Train and publish it with '
                 '<code>LoRA_training_title_only.ipynb</code>, then restart the app.</div>')
+    if style == QLORA_STYLE:
+        if QLORA_ADAPTER_PATH.is_dir():
+            return ('<div class="rl-note"><strong>QLoRA (instruct).</strong> Uses the instruct prompt format '
+                    '(title and ingredients) with adapter <code>recipe-lora-3b-instruct-qlora</code>.</div>')
+        return ('<div class="rl-note warn"><strong>QLoRA adapter not found.</strong> Expected at '
+                f'<code>{QLORA_ADAPTER_PATH}</code>, then restart the app.</div>')
     return ('<div class="rl-note"><strong>Title and ingredients.</strong> The original training format: '
             'give a name and the ingredients you have.</div>')
 
@@ -234,13 +259,18 @@ def compare_models(recipe_title, ingredients, style, progress=gr.Progress()):
             "The title-only v2 adapter is not published in the project yet. "
             "Run LoRA_training_title_only.ipynb, publish its adapter, then update the Colab checkout."
         )
+    if adapter_name == "qlora_v1" and not QLORA_ADAPTER_PATH.is_dir():
+        raise gr.Error(
+            f"The QLoRA adapter was not found at {QLORA_ADAPTER_PATH}. "
+            "Make sure the adapter folder is in your checkout and restart the app."
+        )
     progress(0, desc="Loading the model (only needed the first time)...")
     model, tokenizer, available_adapters = load_model_and_tokenizer()
     if adapter_name not in available_adapters:
         raise gr.Error(f"The selected adapter '{adapter_name}' was not loaded. Restart the app after updating adapters.")
     progress(0.15, desc="Generating the base model answer...")
     base_answer = generate_answer(model, tokenizer, prompt, adapter_name=None)
-    progress(0.58, desc="Generating the selected LoRA answer...")
+    progress(0.58, desc="Generating the selected adapter answer...")
     lora_answer = generate_answer(model, tokenizer, prompt, adapter_name=adapter_name)
     progress(1, desc="Comparison ready")
     return (
@@ -264,7 +294,7 @@ def clear_comparison():
 
 
 def on_style_change(style):
-    return gr.update(visible=(style == INGREDIENTS_STYLE)), style_note_html(style)
+    return gr.update(visible=(style != TITLE_ONLY_STYLE)), style_note_html(style)
 
 
 def make_picker(title, ingredients, style):
@@ -304,12 +334,12 @@ HEADER_HTML = """
 <section class="rl-hero">
   <div>
     <h1>The same recipe request, answered by two different cooks.</h1>
-    <p>Give a base Llama model and a recipe-tuned LoRA the exact same brief. Read both answers side by side, then tell us which one you would actually cook from.</p>
+    <p>Give a base Llama model and a recipe-tuned adapter the exact same brief. Read both answers side by side, then tell us which one you would actually cook from.</p>
     <div class="rl-hero-actions">
       <a class="rl-btn dark" href="#compare">Start comparing</a>
       <a class="rl-btn line" href="#about">How it works</a>
     </div>
-    <div class="rl-key"><span>Base model</span><span class="lora">Recipe LoRA</span></div>
+    <div class="rl-key"><span>Base model</span><span class="lora">Fine-tuned adapter</span></div>
   </div>
   <figure class="rl-hero-photo" role="img" aria-label="A kitchen counter with avocado, tomatoes, asparagus, mushrooms and pantry jars"></figure>
 </section>
@@ -319,12 +349,12 @@ ABOUT_HTML = """
 <section class="rl-about" id="about">
   <div><h3>What is a LoRA?</h3><p>A small set of learned adjustments added on top of a frozen model. Instead of retraining billions of weights, only a few million are trained on recipe examples, like handing a talented general cook a recipe book to practise from.</p></div>
   <div class="base"><h3>The base model</h3><p>Llama 3.2 3B Instruct exactly as released. It answers every request with general-purpose knowledge and has never been trained on this recipe collection.</p></div>
-  <div class="lora"><h3>The two adapters</h3><p>Version 1 learned to turn a title and an ingredient list into a recipe. Version 2 learned to write a complete recipe from the title alone. Pick the one you want to test.</p></div>
+  <div class="lora"><h3>The adapters</h3><p>Version 1 turns a title and ingredient list into a recipe, Version 2 writes from a title alone, and QLoRA uses the instruct format (title and ingredients) with a quantized adapter to compare against the base model.</p></div>
 </section>
 """
 
 FOOTER_HTML = ('<div class="rl-footer"><a class="rl-wordmark" href="#">Recipe Lab</a>'
-               "<span>A base model against a fine-tuned LoRA, on the same prompt.</span></div>")
+               "<span>A base model against a fine-tuned adapter, on the same prompt.</span></div>")
 
 with gr.Blocks(title="Recipe Lab: Base vs LoRA") as demo:
     gr.HTML(HEADER_HTML)
@@ -334,7 +364,7 @@ with gr.Blocks(title="Recipe Lab: Base vs LoRA") as demo:
         with gr.Column(scale=4, min_width=330, elem_classes=["rl-sheet", "rl-side"]):
             gr.HTML('<h2 class="rl-h">Your brief</h2><p class="rl-sub">Choose how the model should be asked, then name the recipe.</p>')
             training_style = gr.Radio(
-                choices=[INGREDIENTS_STYLE, TITLE_ONLY_STYLE],
+                choices=[INGREDIENTS_STYLE, TITLE_ONLY_STYLE, QLORA_STYLE],
                 value=INGREDIENTS_STYLE,
                 label="Training style",
                 elem_classes="rl-styles",
@@ -374,7 +404,7 @@ with gr.Blocks(title="Recipe Lab: Base vs LoRA") as demo:
                         base_output = gr.Markdown(value="", line_breaks=True, elem_classes=["rl-answer", "rl-base-answer"])
                         copy_base = gr.Button("Copy answer", elem_classes="rl-ghost")
                     with gr.Column(elem_classes="rl-card", min_width=290):
-                        gr.HTML(answer_head_html("lora", "Recipe LoRA", "Adapter for the chosen style"))
+                        gr.HTML(answer_head_html("lora", "Recipe LoRA / QLoRA", "Adapter for the chosen style"))
                         lora_output = gr.Markdown(value="", line_breaks=True, elem_classes=["rl-answer", "rl-lora-answer"])
                         copy_lora = gr.Button("Copy answer", elem_classes="rl-ghost")
                 glance = gr.HTML(glance_html())
