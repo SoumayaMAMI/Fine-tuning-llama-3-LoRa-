@@ -12,6 +12,10 @@ Start training in a fresh GPU runtime. The training notebook places the model on
 
 After the adapter and splits are published, run `Recipe_LoRA_Evaluation.ipynb` to compare the base model and adapter without retraining.
 
+For the QLoRA comparison, run `QLoRA_Evaluation_Loss _Curves.ipynb` after the QLoRA adapter and training logs are available in the Colab runtime. It reuses the saved LoRA answers for the same 50 questions as `50qst_Evaluation.ipynb`, generates only the QLoRA answers, and compares LoRA with QLoRA using ROUGE-1/2/L and sentence BLEU. It also compares their training/validation loss curves. The final cell downloads the per-question comparison CSV, summary CSV, loss logs, run summary, and plot individually; no GitHub token or ZIP extraction is needed.
+
+The earlier 20-question BERTScore CSV remains in the results folder as a historical artifact; this evaluation notebook does not load or use it.
+
 For an additional experiment that teaches the adapter to generate a complete recipe from its title alone, run `LoRA_training_title_only.ipynb` in a fresh GPU runtime. It mixes title-only and title-plus-ingredients prompts within the existing train and validation splits, leaves the held-out test split unchanged, and publishes to a separate v2 checkpoint and adapter path. The original training notebook and v1 adapter remain untouched.
 
 After publishing v2, run `Recipe_LoRA_Evaluation_v1_v2.ipynb` to compare the base model and both adapters across both prompt styles. The Gradio demo lets you choose v1 (title plus ingredients) or v2 (title only); v2 becomes available after its adapter is published and pulled into the app checkout.
