@@ -1,3 +1,4 @@
+import base64
 import csv
 import os
 import random
@@ -21,21 +22,33 @@ TITLE_ONLY_STYLE = "Title only (v2)"
 MAX_NEW_TOKENS = 768
 
 # All visual styling lives in gradio_theme.css (same folder as this file).
-CSS = (Path(__file__).with_name("gradio_theme.css")).read_text(encoding="utf-8")
+_HERE = Path(__file__).parent
+CSS = (_HERE / "gradio_theme.css").read_text(encoding="utf-8")
+_PHOTO = _HERE / "assets" / "hero.jpg"
+if _PHOTO.is_file():  # embed the photo so it works locally, on Colab and on share links
+    _data = base64.b64encode(_PHOTO.read_bytes()).decode("ascii")
+    CSS = CSS.replace('url("assets/hero.jpg")', f'url("data:image/jpeg;base64,{_data}")')
 
 # Ready-made recipes for the quick-pick buttons: (button label, title, ingredients, style)
 QUICK_PICKS = [
-    ("🍫 Toffee Brickle", "Toffee Brickle",
+    ("Toffee Brickle", "Toffee Brickle",
      "- unsalted soda crackers\n- 3/4 c. packed brown sugar\n- 2 sticks butter\n- 12 oz. bag chocolate chips",
      INGREDIENTS_STYLE),
-    ("🍬 Chocolate Fudge", "Chocolate Fudge",
+    ("Chocolate Fudge", "Chocolate Fudge",
      "- 1/2 c. margarine\n- 1 tall can evaporated milk\n- 4 c. sugar\n- 32 marshmallows\n"
      "- 4 sq. baking chocolate\n- 9 oz. bar milk chocolate\n- 12 oz. pkg. semi-sweet chocolate\n"
      "- 1 Tbsp. vanilla\n- 2 c. chopped nuts",
      INGREDIENTS_STYLE),
-    ("🍅 Chicken Rice Casserole", "Chicken, Rice, and Tomato Casserole", "", TITLE_ONLY_STYLE),
-    ("🍝 Garlic Shrimp Pasta", "Lemon Garlic Shrimp Pasta", "", TITLE_ONLY_STYLE),
+    ("Chicken rice casserole", "Chicken, Rice, and Tomato Casserole", "", TITLE_ONLY_STYLE),
+    ("Lemon garlic shrimp pasta", "Lemon Garlic Shrimp Pasta", "", TITLE_ONLY_STYLE),
 ]
+
+# Recipe Lab is designed as a light page; stop Gradio from switching to its own dark mode.
+FORCE_LIGHT_JS = """() => {
+  const light = () => { if (document.body.classList.contains('dark')) document.body.classList.remove('dark'); };
+  light();
+  new MutationObserver(light).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+}"""
 
 COPY_JS = """(text) => {
   const show = (m) => {
@@ -46,7 +59,7 @@ COPY_JS = """(text) => {
   };
   if (!text || !text.trim()) { show('Nothing to copy yet - compare the models first.'); return; }
   navigator.clipboard.writeText(text).then(
-    () => show('Copied to clipboard ✓'),
+    () => show('Copied to clipboard'),
     () => show('Copy failed - select the text and press Ctrl+C.')
   );
 }"""
@@ -166,27 +179,40 @@ def style_note_html(style):
                     'quantities and steps from just a recipe name.</div>')
         return ('<div class="rl-note warn"><strong>v2 adapter not found.</strong> Train and publish it with '
                 '<code>LoRA_training_title_only.ipynb</code>, then restart the app.</div>')
-    return ('<div class="rl-note"><strong>Title + ingredients.</strong> The original training format - '
+    return ('<div class="rl-note"><strong>Title and ingredients.</strong> The original training format: '
             'give a name and the ingredients you have.</div>')
 
 
-def card_head_html(kind, name, subtitle, tag):
-    icon = "B" if kind == "base" else "L"
-    return (f'<div class="rl-card-head"><div class="rl-icon">{icon}</div>'
-            f'<div><span class="rl-tag">{tag}</span><h3>{name}</h3><p>{subtitle}</p></div></div>')
+def answer_head_html(kind, name, subtitle):
+    return f'<div class="rl-answer-head {kind}"><h3>{name}</h3><p>{subtitle}</p></div>'
 
 
-def stats_html(text=""):
+def _metrics(text):
     text = text or ""
-    words = len(text.split())
-    ingredient_lines = len(re.findall(r"^\s*[-*•]\s+\S", text, flags=re.M))
-    steps = len(re.findall(r"^\s*\d+[.)]\s+\S", text, flags=re.M))
+    return (
+        len(text.split()),
+        len(re.findall(r"^\s*[-*•]\s+\S", text, flags=re.M)),
+        len(re.findall(r"^\s*\d+[.)]\s+\S", text, flags=re.M)),
+    )
 
-    def chip(value, label):
-        return f"<span><b>{value if text else '–'}</b> {label}</span>"
 
-    return ('<div class="rl-stats">' + chip(words, "words") + chip(ingredient_lines, "ingredient lines")
-            + chip(steps, "steps") + "</div>")
+def glance_html(base_text="", lora_text=""):
+    """Paired bars (orange = base, purple = LoRA) comparing length, ingredient lines and steps."""
+    has_data = bool((base_text or "").strip() or (lora_text or "").strip())
+    base, lora = _metrics(base_text), _metrics(lora_text)
+    rows = ""
+    for label, b, l in zip(("Words", "Ingredient lines", "Steps"), base, lora):
+        top = max(b, l, 1)
+        bw, lw = (b / top * 100, l / top * 100) if has_data else (0, 0)
+        bv, lv = (b, l) if has_data else ("-", "-")
+        rows += (
+            f'<div class="rl-metric"><span>{label}</span><div class="rl-bars">'
+            f'<div class="rl-bar"><i style="width:{bw:.0f}%"></i><b>{bv}</b></div>'
+            f'<div class="rl-bar lora"><i style="width:{lw:.0f}%"></i><b>{lv}</b></div>'
+            "</div></div>"
+        )
+    return ('<div class="rl-glance"><div class="rl-glance-head"><strong>At a glance</strong>'
+            "<span>Orange is the base model, purple is the recipe LoRA</span></div>" + rows + "</div>")
 
 
 def export_comparison(title, style, base_answer, lora_answer):
@@ -220,10 +246,9 @@ def compare_models(recipe_title, ingredients, style, progress=gr.Progress()):
     return (
         base_answer,
         lora_answer,
-        status_html("<strong>Comparison ready.</strong> Both answers used the same prompt - read them side by side, "
+        status_html("<strong>Comparison ready.</strong> Both answers used the same prompt. Read them side by side, "
                     "then vote below.", "ready"),
-        stats_html(base_answer),
-        stats_html(lora_answer),
+        glance_html(base_answer, lora_answer),
         gr.DownloadButton(value=export_comparison(recipe_title, style, base_answer, lora_answer), interactive=True),
     )
 
@@ -231,8 +256,8 @@ def compare_models(recipe_title, ingredients, style, progress=gr.Progress()):
 def clear_comparison():
     return (
         INGREDIENTS_STYLE, "", "", "", "",
-        status_html("Pick a recipe below or type your own, then press <strong>Compare both models</strong>."),
-        stats_html(), stats_html(),
+        status_html("Choose a quick pick or write your own brief, then compare."),
+        glance_html(),
         gr.DownloadButton(value=None, interactive=False),
         None, "", "",
     )
@@ -264,55 +289,50 @@ def save_feedback(choice, comment):
         if not exists:
             writer.writeheader()
         writer.writerow({"choice": choice, "comment": (comment or "").strip()})
-    return '<div class="rl-thanks">Thank you! Your preference and comment were saved.</div>', None, ""
+    return '<div class="rl-thanks">Thank you. Your preference and comment were saved.</div>', None, ""
 
 
 # ----------------------------------------------------------------------------
 # Interface
 # ----------------------------------------------------------------------------
 HEADER_HTML = """
-<div class="rl-topbar">
-  <span class="rl-brand"><span class="rl-brand-mark">R</span>recipe<em>lab</em></span>
-  <div class="rl-badges">
-    <span class="rl-badge">LLAMA 3.2 · 3B</span>
-    <span class="rl-badge">LoRA FINE-TUNING</span>
-    <span class="rl-badge live">LIVE DEMO</span>
-  </div>
-</div>
-<div class="rl-hero">
+<nav class="rl-nav">
+  <a class="rl-wordmark" href="#">Recipe Lab</a>
+  <div class="rl-links"><a href="#compare">Compare</a><a href="#about">How it works</a></div>
+  <span class="rl-model">Llama 3.2 3B Instruct</span>
+</nav>
+<section class="rl-hero">
   <div>
-    <div class="rl-eyebrow">A LITTLE MODEL TASTE TEST</div>
-    <h1>One recipe.<br><em>Two model answers.</em></h1>
-    <p>Compare the original model with a recipe-tuned LoRA on the very same prompt, then tell us which answer you would actually cook from.</p>
+    <h1>The same recipe request, answered by two different cooks.</h1>
+    <p>Give a base Llama model and a recipe-tuned LoRA the exact same brief. Read both answers side by side, then tell us which one you would actually cook from.</p>
+    <div class="rl-hero-actions">
+      <a class="rl-btn dark" href="#compare">Start comparing</a>
+      <a class="rl-btn line" href="#about">How it works</a>
+    </div>
+    <div class="rl-key"><span>Base model</span><span class="lora">Recipe LoRA</span></div>
   </div>
-  <div class="rl-steps">
-    <div class="rl-step"><b>1</b>Choose a style</div>
-    <div class="rl-step"><b>2</b>Name your recipe</div>
-    <div class="rl-step"><b>3</b>Compare answers</div>
-    <div class="rl-step"><b>4</b>Cast your vote</div>
-  </div>
-</div>
+  <figure class="rl-hero-photo" role="img" aria-label="A kitchen counter with avocado, tomatoes, asparagus, mushrooms and pantry jars"></figure>
+</section>
 """
 
-LORA_EXPLAINER = (
-    "**A LoRA is a small set of learned adjustments** added on top of a frozen base model. Instead of retraining "
-    "billions of weights, only a few million new ones are trained on recipe examples - like handing a talented "
-    "general cook a recipe book to practise from.\n\n"
-    "- **Base model**: Llama 3.2 3B Instruct, exactly as released.\n"
-    "- **v1 adapter**: trained on *title + ingredients → recipe*.\n"
-    "- **v2 adapter**: trained on *title only → full recipe*.\n\n"
-    "Both answers use the same formatted prompt and greedy decoding, so any difference you see comes from the training."
-)
+ABOUT_HTML = """
+<section class="rl-about" id="about">
+  <div><h3>What is a LoRA?</h3><p>A small set of learned adjustments added on top of a frozen model. Instead of retraining billions of weights, only a few million are trained on recipe examples, like handing a talented general cook a recipe book to practise from.</p></div>
+  <div class="base"><h3>The base model</h3><p>Llama 3.2 3B Instruct exactly as released. It answers every request with general-purpose knowledge and has never been trained on this recipe collection.</p></div>
+  <div class="lora"><h3>The two adapters</h3><p>Version 1 learned to turn a title and an ingredient list into a recipe. Version 2 learned to write a complete recipe from the title alone. Pick the one you want to test.</p></div>
+</section>
+"""
 
-with gr.Blocks(title="Recipe Lab — Base vs LoRA") as demo:
+FOOTER_HTML = ('<div class="rl-footer"><a class="rl-wordmark" href="#">Recipe Lab</a>'
+               "<span>A base model against a fine-tuned LoRA, on the same prompt.</span></div>")
+
+with gr.Blocks(title="Recipe Lab: Base vs LoRA") as demo:
     gr.HTML(HEADER_HTML)
 
-    with gr.Row(equal_height=False):
+    with gr.Row(equal_height=False, elem_id="compare"):
         # ---- Left: the brief ------------------------------------------------
-        with gr.Column(scale=4, min_width=320, elem_classes=["rl-panel", "rl-side"]):
-            gr.HTML('<div class="rl-title"><b>01</b><div><h2>Your recipe brief</h2>'
-                    "<p>Everything you need, in one place.</p></div></div>")
-
+        with gr.Column(scale=4, min_width=330, elem_classes=["rl-sheet", "rl-side"]):
+            gr.HTML('<h2 class="rl-h">Your brief</h2><p class="rl-sub">Choose how the model should be asked, then name the recipe.</p>')
             training_style = gr.Radio(
                 choices=[INGREDIENTS_STYLE, TITLE_ONLY_STYLE],
                 value=INGREDIENTS_STYLE,
@@ -326,50 +346,43 @@ with gr.Blocks(title="Recipe Lab — Base vs LoRA") as demo:
                 max_length=150,
             )
             ingredients = gr.Textbox(
-                label="Ingredients (one per line)",
+                label="Ingredients, one per line",
                 placeholder="- chicken breast\n- rice\n- tomatoes",
                 lines=5,
                 max_lines=8,
                 max_length=1500,
             )
 
-            gr.HTML('<p class="rl-label">Need a starting point?</p>')
+            gr.HTML('<p class="rl-small">Need a starting point?</p>')
             with gr.Row(elem_classes="rl-chips"):
                 pick_buttons = [gr.Button(label, elem_classes="rl-chip", size="sm") for label, *_ in QUICK_PICKS]
-                surprise_button = gr.Button("🎲 Surprise me", elem_classes="rl-chip", size="sm")
+                surprise_button = gr.Button("Surprise me", elem_classes="rl-chip", size="sm")
 
-            compare_button = gr.Button("Compare both models  ↗", variant="primary", elem_classes="rl-cta")
-            clear_button = gr.Button("↺  Start over", elem_classes="rl-ghost")
-            gr.HTML('<p class="rl-label" style="text-transform:none;letter-spacing:0;font-weight:500">'
-                    "Tip: press <strong>Enter</strong> in the title box to compare. "
+            compare_button = gr.Button("Compare both models", variant="primary", elem_classes="rl-cta")
+            clear_button = gr.Button("Start over", elem_classes="rl-ghost")
+            gr.HTML('<p class="rl-sub" style="font-size:13.5px">Press Enter in the title box to compare. '
                     "The model loads on the first request.</p>")
 
         # ---- Right: the results ---------------------------------------------
         with gr.Column(scale=9, min_width=420):
-            with gr.Column(elem_classes="rl-panel"):
-                gr.HTML('<div class="rl-title"><b>02</b><div><h2>Base vs selected LoRA</h2>'
-                        "<p>Both answers come from the same prompt.</p></div></div>")
-                generation_status = gr.HTML(
-                    status_html("Pick a recipe on the left or type your own, then press "
-                                "<strong>Compare both models</strong>.")
-                )
+            with gr.Column(elem_classes="rl-sheet"):
+                gr.HTML('<h2 class="rl-h">Side by side</h2><p class="rl-sub">Both answers come from exactly the same prompt.</p>')
+                generation_status = gr.HTML(status_html("Choose a quick pick or write your own brief, then compare."))
                 with gr.Row(equal_height=True, elem_classes="rl-result-row"):
-                    with gr.Column(elem_classes="rl-card", min_width=300):
-                        gr.HTML(card_head_html("base", "Base model", "Llama 3.2 · original", "STARTING POINT"))
-                        base_stats = gr.HTML(stats_html())
+                    with gr.Column(elem_classes="rl-card", min_width=290):
+                        gr.HTML(answer_head_html("base", "Base model", "Llama 3.2 as released"))
                         base_output = gr.Markdown(value="", line_breaks=True, elem_classes=["rl-answer", "rl-base-answer"])
-                        copy_base = gr.Button("⧉  Copy this answer", elem_classes="rl-ghost")
-                    with gr.Column(elem_classes=["rl-card", "lora"], min_width=300):
-                        gr.HTML(card_head_html("lora", "Selected LoRA", "Adapter for the chosen style", "FINE-TUNED"))
-                        lora_stats = gr.HTML(stats_html())
+                        copy_base = gr.Button("Copy answer", elem_classes="rl-ghost")
+                    with gr.Column(elem_classes="rl-card", min_width=290):
+                        gr.HTML(answer_head_html("lora", "Recipe LoRA", "Adapter for the chosen style"))
                         lora_output = gr.Markdown(value="", line_breaks=True, elem_classes=["rl-answer", "rl-lora-answer"])
-                        copy_lora = gr.Button("⧉  Copy this answer", elem_classes="rl-ghost")
-                download_button = gr.DownloadButton("⬇  Download comparison (.md)", value=None,
+                        copy_lora = gr.Button("Copy answer", elem_classes="rl-ghost")
+                glance = gr.HTML(glance_html())
+                download_button = gr.DownloadButton("Download comparison", value=None,
                                                     interactive=False, elem_classes="rl-ghost")
 
-            with gr.Column(elem_classes=["rl-panel", "rl-feedback"]):
-                gr.HTML('<div class="rl-title"><b>03</b><div><h2>Which answer is better?</h2>'
-                        "<p>One tap helps us improve the adapters.</p></div></div>")
+            with gr.Column(elem_classes=["rl-sheet", "rl-vote-sheet"]):
+                gr.HTML('<h2 class="rl-h">Which would you cook from?</h2><p class="rl-sub">One tap helps us improve the adapters.</p>')
                 feedback_choice = gr.Radio(
                     choices=["Base model", "LoRA adapter", "Both good", "Neither good"],
                     label="Your preference",
@@ -384,13 +397,13 @@ with gr.Blocks(title="Recipe Lab — Base vs LoRA") as demo:
                 feedback_button = gr.Button("Send feedback", elem_classes="rl-ghost")
                 feedback_status = gr.HTML()
 
-    with gr.Accordion("What’s a LoRA, and what am I comparing?", open=False, elem_classes="rl-explainer"):
-        gr.Markdown(LORA_EXPLAINER)
-    gr.HTML('<div class="rl-footer"><span>RECIPE LAB &nbsp;/&nbsp; A MODEL COMPARISON DEMO</span>'
-            "<span>Built for learning, served with curiosity.</span></div>")
+    gr.HTML(ABOUT_HTML)
+    gr.HTML(FOOTER_HTML)
+
+    demo.load(fn=None, js=FORCE_LIGHT_JS)
 
     # ---- Wiring ---------------------------------------------------------------
-    compare_outputs = [base_output, lora_output, generation_status, base_stats, lora_stats, download_button]
+    compare_outputs = [base_output, lora_output, generation_status, glance, download_button]
     gr.on(
         triggers=[compare_button.click, recipe_title.submit],
         fn=compare_models,
@@ -406,7 +419,7 @@ with gr.Blocks(title="Recipe Lab — Base vs LoRA") as demo:
     clear_button.click(
         clear_comparison,
         outputs=[training_style, recipe_title, ingredients, base_output, lora_output, generation_status,
-                 base_stats, lora_stats, download_button, feedback_choice, feedback_comment, feedback_status],
+                 glance, download_button, feedback_choice, feedback_comment, feedback_status],
         show_progress="hidden",
     )
     copy_base.click(fn=None, inputs=[base_output], js=COPY_JS)
