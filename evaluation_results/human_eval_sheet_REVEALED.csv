@@ -77,7 +77,7 @@ Instructions:
 
 13. Break the toffee brickle into pieces and serve.
 
-Note: Toffee brickle is a classic American candy that typically consists of a crunchy toffee center coated in milk chocolate. The recipe provided above uses semi-sweet chocolate instead of milk chocolate, but you can easily substitute the chocolate chips with milk chocolate chips if you prefer a sweeter flavor.","5","4","4","5","5","4","4","2","3","1","A","A is clear and short. B changes the ingredients and adds water.","lora","base","lora"
+Note: Toffee brickle is a classic American candy that typically consists of a crunchy toffee center coated in milk chocolate. The recipe provided above uses semi-sweet chocolate instead of milk chocolate, but you can easily substitute the chocolate chips with milk chocolate chips if you prefer a sweeter flavor.","5","4","4","5","5","4","4","2","3","1","A","A is clear and short. B changes the ingredients and adds water","lora","base","lora"
 "2","Create the recipe 'Chocolate Fudge'. Use these ingredients:
 - 1/2 c. margarine
 - 1 tall can evaporated milk
@@ -187,7 +187,7 @@ Directions:
 
 - Use a candy thermometer to ensure the fudge reaches the correct temperature.
 - Don't overmix the fudge, as it can become too sticky.
-- If you don't have a candy thermometer, test the fudge by dropping a small amount of the mixture into cold water. If it forms a soft ball that flattens when removed from the water, it's ready. If it doesn't form a ball, continue cooking the fudge and testing until it reaches the correct consistency.","5","4","5","5","5","5","3","3","5","3","A","A is clean and follows the recipe. B adds too many extra tips.","lora","base","lora"
+- If you don't have a candy thermometer, test the fudge by dropping a small amount of the mixture into cold water. If it forms a soft ball that flattens when removed from the water, it's ready. If it doesn't form a ball, continue cooking the fudge and testing until it reaches the correct consistency.","5","4","5","5","5","5","3","3","5","3","A","A is clean and follows the recipe. B adds too many extra tips","lora","base","lora"
 "3","Create the recipe 'Creole Green Beans'. Use these ingredients:
 - 1 green pepper, chopped
 - 1 onion, chopped
@@ -273,7 +273,7 @@ Directions:
 2. Add flour, salt, sugar and paprika.
 3. Cook 1 minute.
 4. Add tomatoes and peas.
-5. Cook until thickened.","5","3","4","5","3","5","3","2","3","5","A","A has clear steps. B steps are too short and unclear.","base","lora","base"
+5. Cook until thickened.","5","3","4","5","3","5","3","2","3","5","A","A has clear steps. B steps are too short and unclear","base","lora","base"
 "4","Create the recipe 'Ground Beef Casserole'. Use these ingredients:
 - 3 lb. ground beef
 - 1 small onion
@@ -376,7 +376,7 @@ Directions:
 1. Brown meat and drain.
 2. Add all other ingredients.
 3. Cook until noodles are done.
-4. Top with cheese and bake at 350° for 30 minutes.","4","4","4","5","3","5","4","5","5","5","B","B is simple and correct. A adds too much extra text.","base","lora","lora"
+4. Top with cheese and bake at 350° for 30 minutes.","4","4","4","5","3","5","4","5","5","5","B","B is simple and correct. A adds too much extra text","base","lora","lora"
 "5","Create the recipe 'Grasshopper Pie'. Use these ingredients:
 - 22 Oreo cookies
 - 1/4 c. margarine
@@ -443,7 +443,7 @@ This classic dessert is a twist on the traditional Oreo cookie pie, infused with
 
 - You can also use other types of cookies, such as chocolate sandwich cookies or wafers, to make the crust.
 - If you prefer a lighter whipped cream topping, you can whip the cream with a bit of sugar and vanilla extract.
-- Consider adding some chopped nuts or chocolate shavings to the whipped cream topping for extra texture and flavor.","5","5","3","5","5","5","4","2","5","1","A","A is short and clean. B is too long and has extra text.","lora","base","lora"
+- Consider adding some chopped nuts or chocolate shavings to the whipped cream topping for extra texture and flavor.","5","5","3","5","5","5","4","2","5","1","A","A is short and clean. B is too long and has extra text","lora","base","lora"
 "6","Create the recipe 'Beef Tips With Rice'. Use these ingredients:
 - 1 lb. stew meat
 - 1 pkg. Lipton onion soup mix
@@ -505,7 +505,7 @@ Directions:
 
 - You can also use a slow cooker to cook the beef tips and gravy. Brown the meat and cook the gravy mixture in a skillet, then transfer everything to the slow cooker and cook on low for 3-4 hours.
 - If you prefer a thicker gravy, you can mix 1 tablespoon of cornstarch with 2 tablespoons of water and stir it into the gravy before serving.
-- You can also add other vegetables, such as carrots or peas, to the skillet with the beef tips for added flavor and nutrition.","5","4","4","4","5","2","4","3","4","2","A","A uses only the given ingredients. B adds rice, broth and oil.","lora","base","lora"
+- You can also add other vegetables, such as carrots or peas, to the skillet with the beef tips for added flavor and nutrition.","5","4","4","4","5","2","4","3","4","2","A","A uses only the given ingredients. B adds rice, broth and oil","lora","base","lora"
 "7","Create the recipe 'Sausage Casserole(Microwave)'. Use these ingredients:
 - 1 lb. pork sausage
 - 3/4 c. diced onion
@@ -596,7 +596,7 @@ Directions:
 - Use Greek yogurt or cottage cheese instead of dairy sour cream for a tangier flavor.
 - Serve with some crusty bread or a side salad for a complete meal.
 
-Enjoy your delicious Microwave Sausage Casserole!","5","4","4","5","5","5","3","2","4","2","A","A is clear. B uses the stove in a microwave recipe.","lora","base","lora"
+Enjoy your delicious Microwave Sausage Casserole!","5","4","4","5","5","5","3","2","4","2","A","A is clear. B uses the stove in a microwave recipe","lora","base","lora"
 "8","Create the recipe 'Chippewa Soup'. Use these ingredients:
 - 1 qt. carrots, diced
 - 2 qt. onions, chopped
@@ -714,7 +714,7 @@ Directions:
 4. Reduce heat and simmer for 1 hour.
 5. Add curry powder.
 6. Simmer for 1 hour.
-7. Serve with cornbread.","4","4","3","4","2","5","4","4","5","5","B","B follows the ingredients well. A adds oil and extra notes.","base","lora","lora"
+7. Serve with cornbread.","4","4","3","4","2","5","4","4","5","5","B","B follows the ingredients well. A adds oil and extra notes","base","lora","lora"
 "9","Create the recipe 'Cranberry Salad'. Use these ingredients:
 - 3 oranges
 - 2 apples
@@ -792,7 +792,7 @@ Directions:
 - You can use different flavors of Jell-O to change up the flavor of the salad.
 - This salad is perfect for potlucks, picnics, or holiday gatherings.
 
-**Note:** *You can use any flavor of Jell-O you like, but orange or pineapple work well with the other ingredients.","5","3","4","4","5","3","3","2","4","2","A","A is simple and correct. B changes amounts and the sugar is confusing.","lora","base","lora"
+**Note:** *You can use any flavor of Jell-O you like, but orange or pineapple work well with the other ingredients.","5","3","4","4","5","3","3","2","4","2","A","A is simple and correct. B changes amounts and the sugar is confusing","lora","base","lora"
 "10","Create the recipe 'Fast Real Good Fudge'. Use these ingredients:
 - 4 lb. confectioners sugar
 - 1 c. cocoa
@@ -871,7 +871,7 @@ Directions:
 **Safety Note:**
 
 - When working with hot sugar, be careful not to splash or spill it, as it can cause burns.
-- If you notice the fudge starting to set too quickly, you can place the baking dish in a larger pan of water to help it cool more evenly.","5","4","4","5","5","5","4","3","5","2","A","A follows the recipe. B changes the method and adds a strange safety note.","lora","base","lora"
+- If you notice the fudge starting to set too quickly, you can place the baking dish in a larger pan of water to help it cool more evenly.","5","4","4","5","5","5","4","3","5","2","A","A follows the recipe. B changes the method and adds a strange safety note","lora","base","lora"
 "11","Create the recipe 'Fried Apple Pies'. Use these ingredients:
 - 4 cups of peeled and slice apples
 - 4 cups of water
@@ -977,7 +977,7 @@ Directions:
 8. Fold in half and press edges together to seal.
 9. Fry until golden brown.
 10. Drain on paper towels.
-11. Serve warm.","5","5","4","5","3","5","3","2","4","5","A","A is clear and in good order. B fries the dough before adding the filling.","base","lora","base"
+11. Serve warm.","5","5","4","5","3","5","3","2","4","5","A","A is clear and in good order. B fries the dough before adding the filling","base","lora","base"
 "12","Create the recipe 'Cornbread Dressing'. Use these ingredients:
 - 1 pan of your favorite cornbread
 - 6 slices of white bread
@@ -1076,7 +1076,7 @@ Directions:
 - If you prefer a more moist dressing, you can add an extra egg or a splash of chicken broth.
 - You can also customize the dressing to your taste by adding diced jalapeños or hot sauce for an extra kick.
 
-Enjoy your delicious Cornbread Dressing!","5","4","4","5","5","4","4","3","4","2","A","A is clean and correct. B adds extra things and tips.","lora","base","lora"
+Enjoy your delicious Cornbread Dressing!","5","4","4","5","5","4","4","3","4","2","A","A is clean and correct. B adds extra things and tips","lora","base","lora"
 "13","Create the recipe 'Oven Swiss Steak'. Use these ingredients:
 - 1 1/2 lb. round (or sirloin) steak, cut in pieces
 - 16 oz. can Italian seasoned tomatoes
@@ -1147,7 +1147,7 @@ Directions:
 - If you prefer a more tender steak, you can cook it for an additional 10-15 minutes.
 - You can serve the Oven Swiss Steak with your favorite sides, such as mashed potatoes, rice, or steamed vegetables.
 
-Enjoy your Oven Swiss Steak!","5","4","4","5","5","4","3","3","4","2","A","A is short and correct. B adds extra things like garnish.","lora","base","lora"
+Enjoy your Oven Swiss Steak!","5","4","4","5","5","4","3","3","4","2","A","A is short and correct. B adds extra things like garnish","lora","base","lora"
 "14","Create the recipe 'No Fat Rice And Vegetable Dish'. Use these ingredients:
 - 1 c. rice, cooked
 - 1/2 c. summer squash, sliced
@@ -1232,7 +1232,7 @@ Directions:
 - Use a non-stick pan to prevent the vegetables from sticking and to reduce the amount of oil needed.
 - Don't overcook the vegetables, as they can become mushy and lose their texture.
 - Adjust the amount of lemon pepper and salt to taste.
-- You can also add other vegetables such as bell peppers, carrots, or green beans to the dish if you prefer.","5","3","4","4","5","5","5","4","5","2","Tie","Both are good. B has better steps but too much extra text.","lora","base","Tie"
+- You can also add other vegetables such as bell peppers, carrots, or green beans to the dish if you prefer.","5","3","4","4","5","5","5","4","5","2","Tie","Both are good. B has better steps but too much extra text","lora","base","Tie"
 "15","Create the recipe 'Old-Time Bread Pudding'. Use these ingredients:
 - 4 slices buttered toast
 - 1/3 c. seedless raisins
@@ -1333,7 +1333,7 @@ Directions:
 - Use stale bread for the best results.
 - You can adjust the amount of sugar to your taste.
 - You can also add other ingredients like chopped nuts or chocolate chips to the bread pudding for extra flavor.
-- Old-Time Bread Pudding is best served warm, but it can be refrigerated or frozen for later use.","5","3","4","5","5","4","4","2","5","2","A","A is simple. B has wrong sugar amounts and a dish that is too big.","lora","base","lora"
+- Old-Time Bread Pudding is best served warm, but it can be refrigerated or frozen for later use.","5","3","4","5","5","4","4","2","5","2","A","A is simple. B has wrong sugar amounts and a dish that is too big","lora","base","lora"
 "16","Create the recipe 'Pineapple Cranberry Pie'. Use these ingredients:
 - 3 c. cranberries
 - 1 1/2 c. crushed pineapple
@@ -1427,7 +1427,7 @@ Ingredients:
 Directions:
 1. Mix all ingredients together.
 2. Pour into pie shell.
-3. Bake at 350° for 45 minutes.","3","4","3","5","2","5","3","4","5","5","B","B uses only the given ingredients. A adds things for the crust.","base","lora","lora"
+3. Bake at 350° for 45 minutes.","3","4","3","5","2","5","3","4","5","5","B","B uses only the given ingredients. A adds things for the crust","base","lora","lora"
 "17","Create the recipe 'Speedy White Clam Sauce'. Use these ingredients:
 - 1 can minced clams
 - 2 cloves garlic, minced
@@ -1504,7 +1504,7 @@ Per serving (serves 4-6):
 - Sodium: 200-300mg
 - Carbohydrates: 5-7g
 - Fiber: 0-1g
-- Protein: 5-7g","5","2","4","4","5","5","5","3","5","1","A","A is short and clean. B has more steps but wrong nutrition numbers.","lora","base","lora"
+- Protein: 5-7g","5","2","4","4","5","5","5","3","5","1","A","A is short and clean. B has more steps but wrong nutrition numbers","lora","base","lora"
 "18","Create the recipe 'Chicken Maranda'. Use these ingredients:
 - 1 large chicken, cooked, skinned and deboned
 - 1 can cream of chicken soup
@@ -1579,7 +1579,7 @@ Ingredients:
 Directions:
 1. Mix all ingredients together.
 2. Pour into a greased 9 x 13-inch pan.
-3. Bake at 350° for 45 minutes.","4","4","4","4","2","5","3","4","5","5","B","B is simple and correct. A changes the method.","base","lora","lora"
+3. Bake at 350° for 45 minutes.","4","4","4","4","2","5","3","4","5","5","B","B is simple and correct. A changes the method","base","lora","lora"
 "19","Create the recipe 'Pork Medallions'. Use these ingredients:
 - 1 lb. lean, boneless pork tenderloins, thinly sliced
 - 1 1/2 Tbsp. olive oil
@@ -1663,7 +1663,7 @@ Directions:
 - Carbohydrates: 0g
 - Fiber: 0g
 - Sugar: 0g
-- Sodium: 250mg","5","4","4","5","5","5","4","3","5","2","A","A is clear and correct. B tips do not agree with each other.","lora","base","lora"
+- Sodium: 250mg","5","4","4","5","5","5","4","3","5","2","A","A is clear and correct. B tips do not agree with each other","lora","base","lora"
 "20","Create the recipe 'Corn Casserole'. Use these ingredients:
 - 1/2 c. margarine
 - 1 red or green pepper, chopped
@@ -1749,7 +1749,7 @@ Directions:
 
 - You can customize the recipe by adding other ingredients, such as diced ham or cooked bacon, to the corn mixture.
 - If you prefer a crispy top, broil the casserole for an additional 2-3 minutes after baking.
-- Leftovers can be refrigerated for up to 3 days or frozen for up to 2 months.","5","4","4","5","5","5","4","4","5","3","A","Both are fine. A is cleaner.","lora","base","lora"
+- Leftovers can be refrigerated for up to 3 days or frozen for up to 2 months.","5","4","4","5","5","5","4","4","5","3","A","Both are fine. A is cleaner","lora","base","lora"
 "21","Create the recipe 'Chocolate Covered Cherries'. Use these ingredients:
 - 1/3 c. butter
 - 2 c. marshmallow cream
@@ -1843,7 +1843,7 @@ Directions:
 - Use high-quality chocolate for the best flavor and texture.
 - If using cake paraffin, make sure to work quickly, as it can set quickly.
 - You can also add a few drops of food coloring to the cherry coating mixture to match your desired color scheme.
-- These chocolate-covered cherries are perfect for snacking, gift-giving, or using as a topping for ice cream or yogurt.","5","3","3","5","5","5","4","4","5","3","B","A forgets to melt the chocolate. B is more correct but too long.","lora","base","base"
+- These chocolate-covered cherries are perfect for snacking, gift-giving, or using as a topping for ice cream or yogurt.","5","3","3","5","5","5","4","4","5","3","B","A forgets to melt the chocolate. B is more correct but too long","lora","base","base"
 "22","Create the recipe 'Never Fail Jello Salad'. Use these ingredients:
 - 1 large jello (any flavor)
 - 1 c. boiling water
@@ -1915,7 +1915,7 @@ Directions:
 - If you want a firmer Jello salad, you can add more boiling water or refrigerate it for a longer period.
 - You can also customize the recipe by adding other ingredients, such as chopped nuts or fruit, to the mixture.
 
-**Enjoy your Never Fail Jello Salad!**","5","4","4","5","5","5","4","3","5","2","A","A is correct. B gives a wrong tip about making the jello firmer.","lora","base","lora"
+**Enjoy your Never Fail Jello Salad!**","5","4","4","5","5","5","4","3","5","2","A","A is correct. B gives a wrong tip about making the jello firmer","lora","base","lora"
 "23","Create the recipe 'No-Fat Added Oven Fried Chicken'. Use these ingredients:
 - 4 skinless, boneless chicken breast halves (about 3 oz. each)
 - vegetable cooking spray
@@ -2017,7 +2017,7 @@ Directions:
 5. Dip each chicken breast half into buttermilk, then coat with cheese and bread crumb mixture.
 6. Place coated chicken on a baking sheet lined with aluminum foil.
 7. Bake for 30 minutes.
-8. Turn chicken over and bake for 30 minutes more or until done.","5","4","3","5","1","5","3","3","5","5","B","B is clean. A has a nutrition table and extra notes.","base","lora","lora"
+8. Turn chicken over and bake for 30 minutes more or until done.","5","4","3","5","1","5","3","3","5","5","B","B is clean. A has a nutrition table and extra notes","base","lora","lora"
 "24","Create the recipe 'Red Cabbage And Apples'. Use these ingredients:
 - 1 c. red cabbage, finely chopped
 - 2 Tbsp. butter
@@ -2081,7 +2081,7 @@ Directions:
 - Serve with a dollop of sour cream or crumbled blue cheese for a tangy contrast.
 - Use this recipe as a base and add other ingredients, such as chopped onions or dried cranberries, to create a unique flavor combination.
 
-Enjoy your delicious Red Cabbage and Apples!","5","4","4","5","5","4","4","4","5","2","A","A is simple and correct. B adds extra things.","lora","base","lora"
+Enjoy your delicious Red Cabbage and Apples!","5","4","4","5","5","4","4","4","5","2","A","A is simple and correct. B adds extra things","lora","base","lora"
 "25","Create the recipe 'Red Raspberry Cordial'. Use these ingredients:
 - 4 c. raspberries
 - 4 c. sugar
@@ -2153,7 +2153,7 @@ Directions:
 
 - Always use caution when working with spirits, as they can be potent and potentially hazardous if not handled properly.
 - Store the cordial in a cool, dark place and keep it out of reach of children and pets.
-- Consume the cordial in moderation and enjoy responsibly.","5","4","4","5","5","5","3","2","4","1","A","A is correct. B boils the alcohol and the amounts do not agree.","lora","base","lora"
+- Consume the cordial in moderation and enjoy responsibly.","5","4","4","5","5","5","3","2","4","1","A","A is correct. B boils the alcohol and the amounts do not agree","lora","base","lora"
 "26","Create the recipe 'Chocolate Oatmeal Cookies'. Use these ingredients:
 - 1 stick margarine
 - 1/2 c. milk
@@ -2251,7 +2251,7 @@ Directions:
 - If you prefer a chewier cookie, bake for 8-10 minutes. If you prefer a crisper cookie, bake for 12-14 minutes.
 - You can also add chocolate chips or chocolate chunks to the dough for an extra chocolatey kick.
 
-**Enjoy your delicious Chocolate Oatmeal Cookies!**","5","4","4","5","5","5","4","3","5","2","A","A is short and correct. B has extra tips.","lora","base","lora"
+**Enjoy your delicious Chocolate Oatmeal Cookies!**","5","4","4","5","5","5","4","3","5","2","A","A is short and correct. B has extra tips","lora","base","lora"
 "27","Create the recipe 'Apricot Nectar Cake'. Use these ingredients:
 - 1 box lemon supreme cake mix
 - 3/4 c. cooking oil
@@ -2320,7 +2320,7 @@ Directions:
 - 1/2 c. powdered sugar
 - 2 tbsp. apricot nectar
 
-Mix the powdered sugar and apricot nectar together until smooth. Drizzle the glaze over the cooled cake for an extra touch of flavor and sweetness.","5","4","4","5","5","4","4","3","5","2","A","A is simple. B changes the pans and adds a glaze.","lora","base","lora"
+Mix the powdered sugar and apricot nectar together until smooth. Drizzle the glaze over the cooled cake for an extra touch of flavor and sweetness.","5","4","4","5","5","4","4","3","5","2","A","A is simple. B changes the pans and adds a glaze","lora","base","lora"
 "28","Create the recipe 'Low-Calorie Pumpkin Pie'. Use these ingredients:
 - 1 (16 oz.) can solid pack pumpkin
 - 1 (13 oz.) can evaporated skim milk
@@ -2409,7 +2409,7 @@ Directions:
 
 - To reduce calories even further, use a sugar-free whipped cream topping or a sprinkle of cinnamon instead of whipped cream.
 - Consider using a sugar-free sweetener like Stevia or Erythritol to reduce the sugar content of the pie.
-- This recipe makes a delicious and healthier pumpkin pie that's perfect for the fall season. Enjoy!","5","4","4","5","5","5","4","3","5","1","A","A is correct. B makes a new crust and adds nutrition numbers.","lora","base","lora"
+- This recipe makes a delicious and healthier pumpkin pie that's perfect for the fall season. Enjoy!","5","4","4","5","5","5","4","3","5","1","A","A is correct. B makes a new crust and adds nutrition numbers","lora","base","lora"
 "29","Create the recipe 'Apple Cream Coffee Cake'. Use these ingredients:
 - 1/2 c. chopped walnuts
 - 2 tsp. cinnamon
@@ -2528,7 +2528,7 @@ Directions:
 8. Add apple slices.
 9. Sprinkle with cinnamon and walnuts.
 10. Bake for 35 to 40 minutes.
-11. Makes 12 to 15 servings.","5","5","3","5","2","5","4","4","5","5","B","B is clean. A uses more sugar than the list says.","base","lora","lora"
+11. Makes 12 to 15 servings.","5","5","3","5","2","5","4","4","5","5","B","B is clean. A uses more sugar than the list says","base","lora","lora"
 "30","Create the recipe 'Seafood Casserole'. Use these ingredients:
 - 2 lb. shrimp
 - 1 lb. scallops
@@ -2625,7 +2625,7 @@ Directions:
 - To add extra flavor, you can sprinkle some dried herbs, such as thyme or parsley, over the top of the casserole before baking.
 - If you prefer a creamier sauce, you can add more light cream or substitute it with heavy cream.
 - You can also add other types of seafood, such as crab or lobster, to the casserole if you prefer.
-- To make the casserole ahead of time, you can assemble it and refrigerate it overnight, then bake it the next day.","5","4","3","5","5","5","5","4","5","2","A","Close result. B is careful but too long. A is shorter.","lora","base","lora"
+- To make the casserole ahead of time, you can assemble it and refrigerate it overnight, then bake it the next day.","5","4","3","5","5","5","5","4","5","2","A","Close result. B is careful but too long. A is shorter","lora","base","lora"
 "31","Create the recipe 'Hungarian Goulash'. Use these ingredients:
 - 2 lb. beef (chuck or rump)
 - 4 Tbsp. fat
@@ -2747,7 +2747,7 @@ Directions:
 8. Stir in flour and water.
 9. Cook for 10 minutes.
 10. Serve over noodles.
-11. Garnish with parsley.","5","5","4","5","3","5","4","4","5","5","B","Close result. A is good but adds extra ideas. B is clean.","base","lora","lora"
+11. Garnish with parsley.","5","5","4","5","3","5","4","4","5","5","B","Close result. A is good but adds extra ideas. B is clean","base","lora","lora"
 "32","Create the recipe 'Death By Chocolate'. Use these ingredients:
 - 1 chocolate cake mix
 - 2 (8 oz.) containers Cool Whip
@@ -2829,7 +2829,7 @@ Directions:
    - Refrigerate the Death By Chocolate for at least 30 minutes to allow the flavors to meld together.
    - Serve chilled and enjoy!
 
-**Note:** This recipe is rich and decadent, so be sure to serve in small portions to avoid overwhelming your taste buds.","5","4","4","5","5","4","4","3","4","2","A","A is correct. B says to whip Cool Whip and changes the servings.","lora","base","lora"
+**Note:** This recipe is rich and decadent, so be sure to serve in small portions to avoid overwhelming your taste buds.","5","4","4","5","5","4","4","3","4","2","A","A is correct. B says to whip Cool Whip and changes the servings","lora","base","lora"
 "33","Create the recipe 'Favorite Vegetable Soup(Low-Fat)'. Use these ingredients:
 - 1/4 c. diced onion
 - 2 packets instant chicken broth and seasoning mix
@@ -2928,7 +2928,7 @@ Directions:
 3. Bring to a boil.
 4. Reduce heat and simmer 10 minutes.
 5. Stir in parsley, basil and pepper.
-6. Serve hot.","4","4","3","5","1","5","4","4","5","5","B","B is clean. A has a nutrition table.","base","lora","lora"
+6. Serve hot.","4","4","3","5","1","5","4","4","5","5","B","B is clean. A has a nutrition table","base","lora","lora"
 "34","Create the recipe 'Beef Brisket'. Use these ingredients:
 - 4 lb. beef brisket
 - 1 c. catsup
@@ -3018,7 +3018,7 @@ Directions:
 **Safety Note:**
 
 - Always use a meat thermometer to ensure the beef brisket reaches a safe internal temperature of 160°F (71°C) to avoid foodborne illness.
-- Let the brisket rest for at least 30 minutes before slicing to prevent juices from flowing out and making the meat dry.","5","4","5","5","5","4","3","2","4","1","A","A is correct. B cooks too long and the numbers do not agree.","lora","base","lora"
+- Let the brisket rest for at least 30 minutes before slicing to prevent juices from flowing out and making the meat dry.","5","4","5","5","5","4","3","2","4","1","A","A is correct. B cooks too long and the numbers do not agree","lora","base","lora"
 "35","Create the recipe 'Spanakopeta(Spinach Squares)'. Use these ingredients:
 - 2 bunches green onion, finely chopped
 - 1 onion, finely chopped
@@ -3119,7 +3119,7 @@ Directions:
 
 - Make sure to thaw the phyllo pastry according to the package instructions to prevent it from becoming too brittle.
 - Don't overfill the phyllo pastry, as this can cause it to burst open during baking.
-- If you want to freeze the spanakopita, assemble the spanakopita and place it on a baking sheet lined with parchment paper. Freeze until solid, then transfer to an airtight container or freezer bag and store in the freezer for up to 3 months. Bake frozen spanakopita at 375°F (190°C) for an additional 10-15 minutes.","5","2","2","3","5","5","4","3","4","2","B","A skips the phyllo steps. B is better but too long.","lora","base","base"
+- If you want to freeze the spanakopita, assemble the spanakopita and place it on a baking sheet lined with parchment paper. Freeze until solid, then transfer to an airtight container or freezer bag and store in the freezer for up to 3 months. Bake frozen spanakopita at 375°F (190°C) for an additional 10-15 minutes.","5","2","2","3","5","5","4","3","4","2","B","A skips the phyllo steps. B is better but too long","lora","base","base"
 "36","Create the recipe 'Party Mix'. Use these ingredients:
 - 2 c. Cheerios
 - 2 c. Corn Chex
@@ -3199,7 +3199,7 @@ Directions:
 2. Bake at 250° for 1 hour.
 3. Stir every 15 minutes.
 4. Cool completely.
-5. Store in airtight container.","4","5","4","5","2","5","4","4","5","5","B","B follows the list. A changes the butter amount without saying.","base","lora","lora"
+5. Store in airtight container.","4","5","4","5","2","5","4","4","5","5","B","B follows the list. A changes the butter amount without saying","base","lora","lora"
 "37","Create the recipe 'Honey Almond Squares'. Use these ingredients:
 - 1 Duncan Hines white pudding cake mix
 - 1 (8 oz.) pkg. cream cheese (at room temperature)
@@ -3267,7 +3267,7 @@ Directions:
 - Make sure to use room temperature cream cheese for a smooth mixture.
 - Don't overbake the squares, as this can cause them to dry out.
 - You can adjust the amount of sliced almonds to your liking.
-- These squares are perfect for a potluck, dessert, or snack.","5","4","4","5","5","4","3","2","4","2","A","A is simple. B makes a new crust and one step is unclear.","lora","base","lora"
+- These squares are perfect for a potluck, dessert, or snack.","5","4","4","5","5","4","3","2","4","2","A","A is simple. B makes a new crust and one step is unclear","lora","base","lora"
 "38","Create the recipe 'Shirley Temple(Nonalcoholic Mixed Drink)'. Use these ingredients:
 - 1 dash grenadine
 - 6 oz. ginger ale, or to fill
@@ -3328,7 +3328,7 @@ Instructions:
 
 **History:**
 
-The Shirley Temple was created in the 1930s by a bartender at the Brown Derby restaurant in Hollywood, California. The drink was named after the famous child actress Shirley Temple, who was a regular at the restaurant. The original recipe consisted of ginger ale, grenadine, and a maraschino cherry, and it quickly became a popular drink among children and adults alike.","5","5","5","5","5","5","4","3","5","1","A","A is perfect and short. B adds history that may not be true.","lora","base","lora"
+The Shirley Temple was created in the 1930s by a bartender at the Brown Derby restaurant in Hollywood, California. The drink was named after the famous child actress Shirley Temple, who was a regular at the restaurant. The original recipe consisted of ginger ale, grenadine, and a maraschino cherry, and it quickly became a popular drink among children and adults alike.","5","5","5","5","5","5","4","3","5","1","A","A is perfect and short. B adds history that may not be true","lora","base","lora"
 "39","Create the recipe 'Mistletoe Punch'. Use these ingredients:
 - 1 (6 oz.) can frozen lemonade concentrate, thawed
 - 1 (6 oz.) can frozen orange juice concentrate, thawed
@@ -3399,7 +3399,7 @@ Directions:
 3. Stir well.
 4. Chill.
 5. Add ginger ale just before serving.
-6. Garnish with lemon slices and cherries.","5","5","3","5","2","3","5","4","4","3","A","B has a strange sign () in the list. A has a strange safety note.","base","lora","base"
+6. Garnish with lemon slices and cherries.","5","5","3","5","2","3","5","4","4","3","A","B has a strange sign () in the list. A has a strange safety note","base","lora","base"
 "40","Create the recipe 'Strawberry Pan Pie'. Use these ingredients:
 - 1 c. sugar
 - 3 level Tbsp. cornstarch
@@ -3467,7 +3467,7 @@ Directions:
 2. Add water and cook until thick.
 3. Add strawberries.
 4. Pour into pie crust.
-5. Bake at 350° for 20 minutes.","5","3","2","4","2","5","4","4","5","5","B","B is correct. A bakes a filling that is already cooked.","base","lora","lora"
+5. Bake at 350° for 20 minutes.","5","3","2","4","2","5","4","4","5","5","B","B is correct. A bakes a filling that is already cooked","base","lora","lora"
 "41","Create the recipe 'Working Mother'S ""Mess""(Renamed Dad'S Quick Delight)'. Use these ingredients:
 - 1 lb. ground beef
 - 1 c. chopped onions
@@ -3551,7 +3551,7 @@ Directions:
 3. Cook until onions are soft.
 4. Add sauce and beans.
 5. Simmer for 10 minutes.
-6. Serve over spaghetti.","5","4","3","5","2","5","4","4","4","5","B","B is simple and clear. A is long and has extra tips.","base","lora","lora"
+6. Serve over spaghetti.","5","4","3","5","2","5","4","4","4","5","B","B is simple and clear. A is long and has extra tips","base","lora","lora"
 "42","Create the recipe 'Corned Beef Hash Casserole'. Use these ingredients:
 - 3 to 4 potatoes, sliced
 - 1 onion, sliced
@@ -3633,7 +3633,7 @@ Directions:
 3. Mix in corned beef hash and creamed corn.
 4. Pour into a 9 x 13-inch baking dish.
 5. Sprinkle with bread crumbs.
-6. Bake at 350° for 30 minutes.","5","4","3","5","2","5","4","4","5","5","B","B is clean and correct. A has extra tips.","base","lora","lora"
+6. Bake at 350° for 30 minutes.","5","4","3","5","2","5","4","4","5","5","B","B is clean and correct. A has extra tips","base","lora","lora"
 "43","Create the recipe 'Lemon Jello Vegetable Salad'. Use these ingredients:
 - 1 box lemon jello
 - 1 c. hot water
@@ -3709,7 +3709,7 @@ Directions:
 - Use a fine grater to grate the cabbage and carrot for a smoother texture.
 - Adjust the amount of chopped vegetables to your liking.
 - You can also add other vegetables like diced tomatoes or chopped onions to the salad for added flavor and texture.
-- This salad is perfect for potlucks, picnics, or as a side dish for a light and refreshing meal.","5","4","5","5","5","5","5","4","5","2","A","A is simple and correct. B is good but too long.","lora","base","lora"
+- This salad is perfect for potlucks, picnics, or as a side dish for a light and refreshing meal.","5","4","5","5","5","5","5","4","5","2","A","A is simple and correct. B is good but too long","lora","base","lora"
 "44","Create the recipe 'Cranberry Punch'. Use these ingredients:
 - 1 qt. cranberry juice
 - 1 qt. ginger ale
@@ -3774,7 +3774,7 @@ Directions:
 - If you prefer a stronger cranberry flavor, you can use more cranberry juice and less ginger ale.
 - You can also add a few slices of fresh lime or lemon to the pitcher for extra flavor.
 
-Enjoy your delicious Cranberry Punch!","5","4","4","5","5","5","4","3","5","2","A","A is short and correct. B has extra tips.","lora","base","lora"
+Enjoy your delicious Cranberry Punch!","5","4","4","5","5","5","4","3","5","2","A","A is short and correct. B has extra tips","lora","base","lora"
 "45","Create the recipe 'Sesame Ginger Chicken'. Use these ingredients:
 - 1 Tbsp. sesame seed, toasted
 - 2 tsp. grated ginger
@@ -3864,7 +3864,7 @@ Directions:
 5. Sprinkle with ginger mixture.
 6. Bake at 400° for 20 to 25 minutes or until done.
 7. Garnish with onion strips.
-8. Makes 4 servings.","5","4","3","5","1","5","4","3","5","5","B","B is clean. A has a nutrition table.","base","lora","lora"
+8. Makes 4 servings.","5","4","3","5","1","5","4","3","5","5","B","B is clean. A has a nutrition table","base","lora","lora"
 "46","Create the recipe 'Judy'S Vegetable Tortellini'. Use these ingredients:
 - 1 bag frozen chopped onions
 - 1/2 tsp. minced garlic
@@ -3966,7 +3966,7 @@ Directions:
 - To add extra flavor, sauté some sliced mushrooms or bell peppers with the onions and garlic.
 - Use fresh spinach instead of creamed spinach for a lighter version.
 - Add some diced cooked chicken or shrimp to make the dish more substantial.
-- Experiment with different types of cheese, such as mozzarella or cheddar, for a unique flavor profile.","5","3","2","5","5","5","5","4","5","2","B","A only heats dry pasta. B cooks the pasta the right way.","lora","base","base"
+- Experiment with different types of cheese, such as mozzarella or cheddar, for a unique flavor profile.","5","3","2","5","5","5","5","4","5","2","B","A only heats dry pasta. B cooks the pasta the right way","lora","base","base"
 "47","Create the recipe 'Sausage Strata'. Use these ingredients:
 - 6 slices bread (crusts removed)
 - 1 1/2 lb. sausage
@@ -4058,7 +4058,7 @@ Directions:
 
 - You can prepare the strata the night before and refrigerate it overnight, then bake it in the morning.
 - You can also customize the strata by adding diced vegetables, such as bell peppers or onions, to the cheese-egg mixture.
-- Leftover strata can be refrigerated for up to 3 days and reheated in the oven or microwave.","5","4","4","5","5","5","4","4","5","2","A","A is simple and correct. B is longer with extra tips.","lora","base","lora"
+- Leftover strata can be refrigerated for up to 3 days and reheated in the oven or microwave.","5","4","4","5","5","5","4","4","5","2","A","A is simple and correct. B is longer with extra tips","lora","base","lora"
 "48","Create the recipe 'Dad'S Chili'. Use these ingredients:
 - 2 lb. pork tenderloin, cubed
 - 1 Tbsp. oil
@@ -4147,7 +4147,7 @@ Directions:
 
 - You can adjust the level of heat in the chili by using more or fewer Pueblo green chilies.
 - If you prefer a thicker chili, you can add more cornstarch or reduce the amount of water.
-- This recipe makes a hearty and flavorful chili that's perfect for a family dinner or a casual gathering. Enjoy!","5","4","4","5","5","5","4","3","5","2","A","A is clear. B has times that do not agree.","lora","base","lora"
+- This recipe makes a hearty and flavorful chili that's perfect for a family dinner or a casual gathering. Enjoy!","5","4","4","5","5","5","4","3","5","2","A","A is clear. B has times that do not agree","lora","base","lora"
 "49","Create the recipe 'Florida Punch'. Use these ingredients:
 - 1 c. sugar
 - 2 c. water
@@ -4214,7 +4214,7 @@ Directions:
 1. Mix sugar and water together and add to juices.
 2. Chill well.
 3. Pour into punch bowl and top with ginger ale.
-4. Makes 6 to 8 servings.","5","5","4","5","2","5","4","3","5","5","B","Close result. B is simple. A is good but too long.","base","lora","lora"
+4. Makes 6 to 8 servings.","5","5","4","5","2","5","4","3","5","5","B","Close result. B is simple. A is good but too long","base","lora","lora"
 "50","Create the recipe 'Orange-Pineapple Salad'. Use these ingredients:
 - 2 c. mini marshmallows
 - 1 c. sour cream
@@ -4267,4 +4267,4 @@ Directions:
 - Consider adding some chopped fresh mint leaves or a sprinkle of sugar to balance out the flavors.
 - If you want a more substantial salad, you can add some chopped nuts or seeds, such as almonds or chia seeds.
 
-**Note:** This salad is perfect for a light and refreshing dessert or snack, especially during the summer months. The mini marshmallows add a fun and playful touch, while the sour cream and pineapple provide a tangy and sweet contrast.","5","4","4","5","5","4","4","2","5","2","A","A is correct. B says to whip sour cream, which is wrong.","lora","base","lora"
+**Note:** This salad is perfect for a light and refreshing dessert or snack, especially during the summer months. The mini marshmallows add a fun and playful touch, while the sour cream and pineapple provide a tangy and sweet contrast.","5","4","4","5","5","4","4","2","5","2","A","A is correct. B says to whip sour cream, which is wrong","lora","base","lora"
