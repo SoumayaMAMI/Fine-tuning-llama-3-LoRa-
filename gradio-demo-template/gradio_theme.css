@@ -288,8 +288,14 @@ main {
 }
 
 .rl-styles label.selected {
-  background: var(--ink) !important;
+  border-color: var(--red) !important;
+  background: var(--red) !important;
   color: #fff !important;
+}
+
+.rl-styles label.selected span {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
 }
 
 .rl-styles input[type="radio"] {
@@ -321,6 +327,7 @@ main {
 .chips {
   display: flex !important;
   flex-wrap: wrap !important;
+  align-items: flex-start !important;
   gap: 7px !important;
   margin-top: 5px;
 }
@@ -328,6 +335,7 @@ main {
 .gradio-container button.chip,
 .chip {
   width: auto !important;
+  flex: 0 0 auto !important;
   min-width: 0 !important;
   min-height: 32px !important;
   padding: 3px 11px !important;
@@ -337,6 +345,7 @@ main {
   color: var(--ink) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
+  white-space: nowrap !important;
 }
 
 .chip:hover {

@@ -67,7 +67,8 @@ button:disabled {
 
 .rl-styles label:has(input:checked),
 .rl-vote label:has(input:checked) {
-  background: var(--ink) !important;
+  border-color: var(--red) !important;
+  background: var(--red) !important;
   color: #fff !important;
 }
 
