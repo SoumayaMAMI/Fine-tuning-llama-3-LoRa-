@@ -49,6 +49,24 @@ The Llama checkpoint may require accepting its Hugging Face terms. If Hugging Fa
 
 A CUDA-capable GPU is recommended. Without one, the app uses CPU and generation can be very slow; available memory must also be sufficient to load the 3B model. The adapter is loaded from the local repository, so keep the `lora_adapters` folder in place.
 
+## Interface features
+
+- Two selectable training-style cards; the ingredients box hides itself in title-only (v2) mode.
+- One-click quick picks, a **Surprise me** button, **Enter** in the title box to compare, and **Start over** to reset everything.
+- Side-by-side result cards with word / ingredient / step counts, **Copy this answer** buttons, and **Download comparison (.md)**.
+- One-tap voting plus optional comment (still saved to `gradio_feedback.csv`).
+- Responsive layout for tablets and phones.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | Gradio app: model code, event handlers and page layout |
+| `gradio_theme.css` | All visual styling (colours, cards, buttons, responsive rules). Edit the tokens in section 1 to re-theme the app |
+| `index.html`, `styles.css`, `app.js` | Static preview that reuses `gradio_theme.css` and simulates the flow with sample answers |
+
+Keep `gradio_theme.css` in the same folder as `app.py`; the app reads it at start-up.
+
 ## Static preview
 
-Open `index.html` in a browser to view the HTML/CSS mockup. It is not connected to model inference; run `app.py` for the working Gradio interface.
+Open `index.html` in a browser to try the design without a model. It is not connected to model inference; run `app.py` for the working Gradio interface.
