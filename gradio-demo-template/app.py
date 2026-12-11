@@ -6,12 +6,10 @@ import re
 import tempfile
 from functools import lru_cache
 from pathlib import Path
-
 import gradio as gr
 import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
-
 
 BASE_MODEL_NAME = "unsloth/Llama-3.2-3B-Instruct"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -43,8 +41,8 @@ QUICK_PICKS = [
      INGREDIENTS_STYLE),
     ("Chicken rice casserole", "Chicken, Rice, and Tomato Casserole", "", TITLE_ONLY_STYLE),
     ("Lemon garlic shrimp pasta", "Lemon Garlic Shrimp Pasta", "", TITLE_ONLY_STYLE),
-    ("Toffee Brickle", "Toffee Brickle",
-     "- unsalted soda crackers\n- 3/4 c. packed brown sugar\n- 2 sticks butter\n- 12 oz. bag chocolate chips",
+    ("Hot Chocolate", "Hot Chocolate",
+     "- 1 cup milk\n- 2 tbsp cocoa powder\n- 1 tbsp sugar\n- 1 tsp vanilla extract\n- Whipped cream for topping",
      QLORA_STYLE),
 ]
 
@@ -183,10 +181,7 @@ def build_prompt(recipe_title, ingredients, style):
         ), "qlora_v1"
     raise gr.Error("Choose one of the available training styles.")
 
-
-# ----------------------------------------------------------------------------
 # Small HTML helpers used by the interface
-# ----------------------------------------------------------------------------
 def status_html(message, kind="idle"):
     return f'<div class="rl-status {kind}"><span>{message}</span></div>'
 
@@ -214,7 +209,6 @@ def answer_head_html(kind, name, subtitle):
         f'<h3>{subtitle}</h3></div>'
     )
 
-
 def _metrics(text):
     text = text or ""
     return (
@@ -222,7 +216,6 @@ def _metrics(text):
         len(re.findall(r"^\s*[-*•]\s+\S", text, flags=re.M)),
         len(re.findall(r"^\s*\d+[.)]\s+\S", text, flags=re.M)),
     )
-
 
 def glance_html(base_text="", lora_text=""):
     """Compare answer length, ingredient lines, and steps with paired bars."""
@@ -255,9 +248,9 @@ def export_comparison(title, style, base_answer, lora_answer):
     return handle.name
 
 
-# ----------------------------------------------------------------------------
+
 # Event handlers
-# ----------------------------------------------------------------------------
+
 def compare_models(recipe_title, ingredients, style, progress=gr.Progress()):
     prompt, adapter_name = build_prompt(recipe_title, ingredients, style)
     if adapter_name == "title_only_v2" and not TITLE_ONLY_ADAPTER_PATH.is_dir():
@@ -327,10 +320,8 @@ def save_feedback(choice, comment):
         writer.writerow({"choice": choice, "comment": (comment or "").strip()})
     return '<div class="rl-thanks">Thank you. Your preference and comment were saved.</div>', None, ""
 
-
-# ----------------------------------------------------------------------------
 # Interface
-# ----------------------------------------------------------------------------
+
 HEADER_HTML = """
 <nav class="top">
   <a class="wordmark" href="#">Recipe<i>Lab</i></a>
@@ -338,8 +329,8 @@ HEADER_HTML = """
 </nav>
 <section class="hero">
   <div>
-    <h1>One recipe request. <em>Two cooks.</em></h1>
-    <p>A base Llama model and a recipe-tuned adapter get the exact same brief. Read both, side by side, and choose the one you would really cook from.</p>
+    <h1>One recipe request <em>Two cooks</em></h1>
+    <p>A base Llama model and a recipe-tuned adapter get the exact same brief. Read both side by side and choose the one you would really cook from</p>
     <a class="hero-cta" href="#try">Start cooking &rarr;</a>
     <div class="key"><span>Base model</span><span class="lora">Recipe adapter</span></div>
   </div>
@@ -365,7 +356,7 @@ with gr.Blocks(title="Recipe Lab: Base vs LoRA") as demo:
 
     with gr.Row(elem_classes=["sec"], elem_id="try"):
         with gr.Column(elem_classes=["bd"]):
-            gr.HTML('<h2>The brief</h2><p>Pick how to ask, name the recipe, list what you have.</p>')
+            gr.HTML('<h2>The brief</h2><p>Pick how to ask, name the recipe, list what you have</p>')
             with gr.Row(elem_classes=["brief-form"]):
                 with gr.Column(elem_classes=["field", "style-field"]):
                     gr.HTML('<span class="lab">Style</span>')
