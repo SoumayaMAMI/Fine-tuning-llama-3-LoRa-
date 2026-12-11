@@ -30,7 +30,7 @@ button:disabled {
 .preview-page {
   width: 100%;
   margin: 0 auto;
-  padding: 0 clamp(16px, 3vw, 48px) 30px;
+  padding: 0 clamp(16px, 2vw, 32px) 30px;
 }
 
 .brief-form {

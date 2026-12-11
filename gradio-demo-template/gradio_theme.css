@@ -36,7 +36,14 @@ main {
   width: 100% !important;
   max-width: none !important;
   margin: 0 auto !important;
-  padding: 0 clamp(16px, 3vw, 48px) 36px !important;
+  padding: 0 clamp(16px, 2vw, 32px) 36px !important;
+}
+
+.gradio-container > .main {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .gradio-container .gap,
@@ -98,7 +105,7 @@ main {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   border-bottom: 1px solid var(--line);
 }
 
