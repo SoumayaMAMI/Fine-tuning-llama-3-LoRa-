@@ -43,7 +43,7 @@ QUICK_PICKS = [
      INGREDIENTS_STYLE),
     ("Chicken rice casserole", "Chicken, Rice, and Tomato Casserole", "", TITLE_ONLY_STYLE),
     ("Lemon garlic shrimp pasta", "Lemon Garlic Shrimp Pasta", "", TITLE_ONLY_STYLE),
-    ("QLoRA Test", "Toffee Brickle",
+    ("Toffee Brickle", "Toffee Brickle",
      "- unsalted soda crackers\n- 3/4 c. packed brown sugar\n- 2 sticks butter\n- 12 oz. bag chocolate chips",
      QLORA_STYLE),
 ]
@@ -438,8 +438,8 @@ with gr.Blocks(title="Recipe Lab: Base vs LoRA") as demo:
             )
             with gr.Row(elem_classes=["feedback-row"]):
                 feedback_comment = gr.Textbox(
-                    label=None,
-                    placeholder="What could be improved? (optional)",
+                    label="What could be improved? (optional)",
+                    placeholder="Missing ingredients, unclear steps, a better result...",
                     lines=2,
                     max_length=500,
                     elem_classes="comment",

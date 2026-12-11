@@ -226,7 +226,8 @@ main {
 
 .lab,
 .field label > span,
-.field span[data-testid="block-info"] {
+.field span[data-testid="block-info"],
+.comment label > span[data-testid="block-info"] {
   display: block;
   margin: 0 0 6px;
   color: var(--ink) !important;
@@ -643,7 +644,8 @@ main {
 
 .feedback-row {
   grid-column: 1 / -1;
-  align-items: stretch;
+  align-items: flex-end !important;
+  flex-wrap: wrap;
   gap: 10px !important;
   margin-top: 12px;
 }
@@ -653,7 +655,14 @@ main {
 }
 
 .feedback-row button {
-  flex: 0 0 110px;
+  align-self: flex-end !important;
+  flex: 0 0 120px !important;
+  width: 120px !important;
+  min-width: 120px !important;
+  max-width: 120px !important;
+  height: 43px !important;
+  min-height: 43px !important;
+  max-height: 43px !important;
 }
 
 .about {
@@ -803,7 +812,10 @@ main {
   }
 
   .feedback-row button {
-    flex-basis: 100%;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
   }
 
   .footer {
