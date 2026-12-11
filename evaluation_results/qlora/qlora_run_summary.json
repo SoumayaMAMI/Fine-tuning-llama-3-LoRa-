@@ -3,11 +3,11 @@
   "base_model": "unsloth/Llama-3.2-3B-Instruct",
   "epochs": 4,
   "trainable_params": 4587520,
-  "load_memory_gb": 4.5,
-  "peak_train_memory_gb": 4.52,
-  "train_runtime_s": 0.0,
-  "resumed_run": true,
-  "best_val_loss": 0.7375411987304688,
+  "load_memory_gb": 2.21,
+  "peak_train_memory_gb": 4.22,
+  "train_runtime_s": 1490.8,
+  "resumed_run": false,
+  "best_val_loss": 0.7373546361923218,
   "best_step": 600,
   "adapter_size_mb": 17.51
 }
