@@ -1,4 +1,4 @@
-// Recipe Lab — static preview interactions (no model; uses sample answers).
+// Recipe Lab - static preview interactions (no model; uses sample answers).
 const $ = (s, r = document) => r.querySelector(s);
 const el = {
   title: $("#title"), ingredients: $("#ingredients"), ingField: $("#ingredients-field"),
