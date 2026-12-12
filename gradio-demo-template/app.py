@@ -10,6 +10,7 @@ import gradio as gr
 import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteria, StoppingCriteriaList
 
 BASE_MODEL_NAME = "unsloth/Llama-3.2-3B-Instruct"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,12 @@ TITLE_ONLY_STYLE = "Title only (v2)"
 QLORA_STYLE = "Title + ingredients (QLoRA)"
 MAX_NEW_TOKENS = 768
 REPETITION_PENALTY = 1.1
+MAX_INGREDIENT_LINES = 20
+TITLE_ONLY_MARKER = "Choose suitable ingredients"
+SAMPLING = dict(do_sample=True, temperature=0.7, top_p=0.9, repetition_penalty=1.1)
+GREEDY = dict(do_sample=False)
+BULLET = re.compile(r"^\s*[-*•]\s+(.*\S)\s*$")
+END_MARKERS = ("directions", "instructions", "method:")
 
 # All visual styling lives in gradio_theme.css (same folder as this file).
 _HERE = Path(__file__).parent
@@ -112,13 +119,59 @@ def load_model_and_tokenizer():
     return model, tokenizer, available_adapters
 
 
+def is_runaway_list(text, max_items=MAX_INGREDIENT_LINES):
+    """True when the ingredient list is clearly looping or far too long."""
+    if any(marker in text.lower() for marker in END_MARKERS):
+        return False
+    items = []
+    for line in text.split("\n")[:-1]:  # ignore the unfinished last line
+        match = BULLET.match(line)
+        if match:
+            items.append(match.group(1).lower())
+    return len(items) > max_items or len(items) - len(set(items)) >= 2
+
+
+def repair_runaway(text, keep=10):
+    """Keep the title and the first distinct ingredients, then open the directions."""
+    head, items, seen = [], [], set()
+    for line in text.split("\n"):
+        match = BULLET.match(line)
+        if match:
+            key = match.group(1).lower()
+            if key not in seen and len(items) < keep:
+                seen.add(key)
+                items.append(line.rstrip())
+        elif not items:
+            head.append(line.rstrip())
+    return "\n".join(head).rstrip() + "\n" + "\n".join(items) + "\n\nDirections:\n1."
+
+
+class RunawayListStop(StoppingCriteria):
+    def __init__(self, tokenizer, prompt_length, check_every=8):
+        self.tokenizer = tokenizer
+        self.prompt_length = prompt_length
+        self.check_every = check_every
+        self.triggered = False
+
+    def __call__(self, input_ids, scores, **kwargs):
+        generated = input_ids.shape[1] - self.prompt_length
+        if not self.triggered and generated % self.check_every == 0:
+            text = self.tokenizer.decode(
+                input_ids[0, self.prompt_length:], skip_special_tokens=True
+            )
+            self.triggered = is_runaway_list(text)
+        return torch.full(
+            (input_ids.shape[0],), self.triggered, dtype=torch.bool, device=input_ids.device
+        )
+
+
 def generate_answer(model, tokenizer, prompt, adapter_name=None):
-    inputs = tokenizer.apply_chat_template(
+    title_only = TITLE_ONLY_MARKER in prompt
+    gen_kwargs = SAMPLING if title_only else GREEDY
+    prompt_text = tokenizer.apply_chat_template(
         [{"role": "user", "content": prompt}],
-        tokenize=True,
+        tokenize=False,
         add_generation_prompt=True,
-        return_tensors="pt",
-        return_dict=True,
     )
     input_device = model.get_input_embeddings().weight.device
     if input_device.type == "meta":
@@ -126,32 +179,37 @@ def generate_answer(model, tokenizer, prompt, adapter_name=None):
             "The model input embeddings are on the meta device. "
             "Restart the app after ensuring the model fits in available memory."
         )
-    inputs = {name: tensor.to(input_device) for name, tensor in inputs.items()}
+
+    def run(prefix=""):
+        encoded = tokenizer(prompt_text + prefix, add_special_tokens=False, return_tensors="pt")
+        encoded = {name: tensor.to(input_device) for name, tensor in encoded.items()}
+        start = encoded["input_ids"].shape[1]
+        guard = RunawayListStop(tokenizer, start) if (title_only and not prefix) else None
+        output = model.generate(
+            **encoded,
+            max_new_tokens=MAX_NEW_TOKENS,
+            stopping_criteria=StoppingCriteriaList([guard]) if guard else None,
+            **gen_kwargs,
+        )
+        text = tokenizer.decode(
+            output[0, start:], skip_special_tokens=True, clean_up_tokenization_spaces=False
+        )
+        return text, bool(guard and guard.triggered)
 
     with torch.inference_mode():
         if adapter_name is None:
-            with model.disable_adapter():
-                output = model.generate(
-                    **inputs,
-                    max_new_tokens=MAX_NEW_TOKENS,
-                    do_sample=False,
-                    repetition_penalty=REPETITION_PENALTY,
-                )
+            adapter_context = model.disable_adapter()
         else:
             model.set_adapter(adapter_name)
-            output = model.generate(
-                **inputs,
-                max_new_tokens=MAX_NEW_TOKENS,
-                do_sample=False,
-                repetition_penalty=REPETITION_PENALTY,
-            )
+            adapter_context = contextlib.nullcontext()
+        with adapter_context:
+            answer, runaway = run()
+            if runaway:
+                prefix = repair_runaway(answer)
+                tail, _ = run(prefix)
+                answer = prefix + tail
 
-    prompt_length = inputs["input_ids"].shape[1]
-    answer = tokenizer.decode(
-        output[0, prompt_length:],
-        skip_special_tokens=True,
-        clean_up_tokenization_spaces=False,
-    ).strip()
+    answer = answer.strip()
     if not answer:
         raise ValueError("The model returned an empty answer.")
     return answer
