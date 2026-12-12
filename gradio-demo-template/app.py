@@ -1,4 +1,5 @@
 import base64
+import contextlib
 import csv
 import os
 import random
@@ -9,7 +10,6 @@ from pathlib import Path
 import gradio as gr
 import torch
 from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteria, StoppingCriteriaList
 
 BASE_MODEL_NAME = "unsloth/Llama-3.2-3B-Instruct"
