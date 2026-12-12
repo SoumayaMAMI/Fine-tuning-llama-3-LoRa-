@@ -20,6 +20,7 @@ INGREDIENTS_STYLE = "Title + ingredients (v1)"
 TITLE_ONLY_STYLE = "Title only (v2)"
 QLORA_STYLE = "Title + ingredients (QLoRA)"
 MAX_NEW_TOKENS = 768
+REPETITION_PENALTY = 1.1
 
 # All visual styling lives in gradio_theme.css (same folder as this file).
 _HERE = Path(__file__).parent
@@ -134,6 +135,7 @@ def generate_answer(model, tokenizer, prompt, adapter_name=None):
                     **inputs,
                     max_new_tokens=MAX_NEW_TOKENS,
                     do_sample=False,
+                    repetition_penalty=REPETITION_PENALTY,
                 )
         else:
             model.set_adapter(adapter_name)
@@ -141,6 +143,7 @@ def generate_answer(model, tokenizer, prompt, adapter_name=None):
                 **inputs,
                 max_new_tokens=MAX_NEW_TOKENS,
                 do_sample=False,
+                repetition_penalty=REPETITION_PENALTY,
             )
 
     prompt_length = inputs["input_ids"].shape[1]
